@@ -3,7 +3,7 @@ title = "Bài viết mới nhất"
 sort_by = "date"
 
 [extra]
-header = { title = "HoanNV" }
+header = { title = "HoanNV", img = "img/avatar.jpg", img_alt = "HoanNV — RustStor & RustStorFS" }
 section_path = "blog/_index.vi.md"
 max_posts = 6
 projects_path = "projects/_index.vi.md"

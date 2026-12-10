@@ -3,7 +3,7 @@ title = "Latest posts"
 sort_by = "date"
 
 [extra]
-header = { title = "HoanNV" }
+header = { title = "HoanNV", img = "img/avatar.jpg", img_alt = "HoanNV — RustStor & RustStorFS" }
 section_path = "blog/_index.md"
 max_posts = 6
 projects_path = "projects/_index.md"
