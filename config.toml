@@ -56,6 +56,7 @@ skin = "teal"
 browser_theme_color = "#087e96"
 favicon = "img/avatar.jpg"
 social_media_card = "img/avatar.jpg"
+stylesheets = ["custom.css"]
 
 # Disable Latin-only font subsetting so Vietnamese diacritics render cleanly
 enable_subset = false

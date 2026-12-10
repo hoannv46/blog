@@ -1,0 +1,15 @@
+<li class="language-switcher">
+    {%- set safe_path = current_path | default(value='/') -%}
+    {%- set safe_url = current_url | default(value=config.base_url ~ '/') -%}
+    {%- set en_href = safe_url | replace(from='/' ~ lang ~ '/', to='/') -%}
+    {%- set vi_href = config.base_url ~ '/vi' ~ safe_path -%}
+    <div class="lang-pill" role="group" aria-label="{{< translate key='language_selection' default='Language selection' />}}">
+        {%- if lang == config.default_language -%}
+            <span class="lang-pill-item is-active" aria-current="true">EN</span>
+            <a class="lang-pill-item" lang="vi" title="Tiếng Việt" aria-label="Tiếng Việt" href="{{ vi_href | safe }}">VI</a>
+        {%- else -%}
+            <a class="lang-pill-item" lang="en" title="English" aria-label="English" href="{{ en_href | safe }}">EN</a>
+            <span class="lang-pill-item is-active" aria-current="true">VI</span>
+        {%- endif -%}
+    </div>
+</li>

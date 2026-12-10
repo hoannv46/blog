@@ -1,0 +1,43 @@
+/* Clean 1-click EN | VI pill switcher replacing tabi's raw hover dropdown */
+.language-switcher {
+    margin-inline-start: 0.6rem;
+    margin-inline-end: 0.4rem;
+}
+
+.lang-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+    background: color-mix(in srgb, var(--text-color) 4%, transparent);
+    line-height: 1;
+}
+
+.lang-pill-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.85rem;
+    padding: 0.28rem 0.48rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    color: var(--meta-color);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a.lang-pill-item:hover {
+    color: var(--text-color);
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+}
+
+.lang-pill-item.is-active {
+    background: var(--primary-color);
+    color: var(--background-color);
+    cursor: default;
+}
