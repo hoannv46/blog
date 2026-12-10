@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 [extra]
 series = true
 toc = false
+tags = ["rust", "storage", "distributed-systems", "ruststor"]
 +++
 
 Series 12 phần này ghi lại hành trình kỹ thuật thực tế khi tôi tự xây dựng [RustStor](https://ruststor.com) từ tháng 12/2025: những hệ thống lưu trữ tôi đã mổ xẻ, những ván cược công nghệ thành công lẫn những quyết định vỡ trận trên máy chủ vật lý, và các sự cố thực tế đã định hình nên kiến trúc `v1.2.x` hiện nay.

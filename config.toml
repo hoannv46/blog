@@ -99,6 +99,7 @@ invert_title_order = true
 # Navigation
 menu = [
     { name = "blog", url = "blog", trailing_slash = true },
+    { name = "series", url = "series", trailing_slash = true },
     { name = "projects", url = "projects", trailing_slash = true },
     { name = "archive", url = "archive", trailing_slash = true },
     { name = "tags", url = "tags", trailing_slash = true },

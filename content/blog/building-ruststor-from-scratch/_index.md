@@ -9,6 +9,7 @@ insert_anchor_links = "left"
 [extra]
 series = true
 toc = false
+tags = ["rust", "storage", "distributed-systems", "ruststor"]
 +++
 
 This 12-part series documents the real engineering journey behind building [RustStor](https://ruststor.com) solo from December 2025: which storage systems I studied, which technical bets paid off, which ones broke on bare-metal hardware, and the ugly bugs that shaped the current `v1.2.x` architecture.

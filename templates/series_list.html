@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<main>
+    {{< page_header title={section.title} />}}
+
+    {% if section.content %}
+    <section class="body">
+        {{ section.content | safe }}
+    </section>
+    {% endif %}
+
+    {%- set blog_index_path = "blog/_index.md" -%}
+    {%- if lang != config.default_language -%}
+        {%- set blog_index_path = "blog/_index." ~ lang ~ ".md" -%}
+    {%- endif -%}
+    {%- set blog_sec = get_section(path=blog_index_path) -%}
+
+    <div class="series-grid">
+        {%- for sub_path in blog_sec.subsections -%}
+            {%- set s = get_section(path=sub_path) -%}
+            {%- if s.extra and s.extra.series -%}
+                {%- set count = s.pages | length -%}
+                <article class="series-card">
+                    <div class="series-card-header">
+                        <span class="series-badge">{{< translate key="series" default="Series" />}}</span>
+                        <span class="series-count">{{< translate key="posts" number={count | str} default="$NUMBER posts" />}}</span>
+                    </div>
+
+                    <h2 class="series-card-title">
+                        <a href="{{ s.permalink | safe }}">{{ s.title }}</a>
+                    </h2>
+
+                    {% if s.description %}
+                    <p class="series-card-desc">{{ s.description }}</p>
+                    {% endif %}
+
+                    {% if s.extra.tags %}
+                    <div class="series-card-tags">
+                        {% for tag in s.extra.tags %}
+                            <a class="tag-pill" href="{{ get_taxonomy_url(kind='tags', term=tag, lang=lang) | safe }}">{{ tag }}</a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if count > 0 %}
+                    <ol class="series-card-posts">
+                        {% for p in s.pages %}
+                            <li><a href="{{ p.permalink | safe }}">{{ p.title }}</a></li>
+                        {% endfor %}
+                    </ol>
+                    {% endif %}
+
+                    <a class="series-card-cta" href="{{ s.permalink | safe }}">{{< translate key="view_series" default="View series" />}} →</a>
+                </article>
+            {%- endif -%}
+        {%- endfor -%}
+    </div>
+</main>
+{% endblock main_content %}

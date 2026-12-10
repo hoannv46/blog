@@ -4,6 +4,8 @@ full_stop = "."
 
 # Menu items
 blog = "Bài viết"
+series = "Chuỗi bài"
+view_series = "Xem trọn bộ chuỗi bài"
 archive = "Lưu trữ"
 tags = "Thẻ"
 projects = "Dự án"
