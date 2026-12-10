@@ -7,15 +7,15 @@ full_stop = "."  # Used at the end of a sentence.
 
 # Menu items.
 # Should match the names in config.extra.menu and config.extra.footer_menu.
-blog = "blog"
-archive = "archive"
-tags = "tags"
-projects = "projects"
-about = "about"
-contact = "contact"
-privacy = "privacy policy"
-site_statistics = "site statistics"
-sitemap = "sitemap"
+blog = "Blog"
+archive = "Archive"
+tags = "Tags"
+projects = "Projects"
+about = "About"
+contact = "Contact"
+privacy = "Privacy Policy"
+site_statistics = "Site Statistics"
+sitemap = "Sitemap"
 
 # Search.
 search = "Search"
