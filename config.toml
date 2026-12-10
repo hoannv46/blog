@@ -1,0 +1,121 @@
+base_url = "https://blog.hoannv46.net"
+title = "hoannv46"
+description = "Systems engineering notes on distributed storage, Rust, Linux io_uring, RDMA RoCEv2, OpenStack, and Kubernetes."
+author = "HoanNV"
+theme = "tabi"
+default_language = "en"
+
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+compile_sass = true
+minify_html = true
+build_search_index = true
+
+taxonomies = [
+    { name = "tags", feed = true },
+]
+
+[search]
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+index_format = "elasticlunr_json"
+
+[markdown]
+bottom_footnotes = true
+smart_punctuation = false
+external_links_class = "external"
+github_alerts = true
+
+[markdown.highlighting]
+theme = "catppuccin-frappe"
+style = "class"
+error_on_missing_language = false
+
+[link_checker]
+internal_level = "warn"
+
+[languages.vi]
+title = "hoannv46"
+description = "Ghi chép kỹ thuật hệ thống về lưu trữ phân tán, Rust, Linux io_uring, RDMA RoCEv2, OpenStack và Kubernetes."
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+taxonomies = [
+    { name = "tags", feed = true },
+]
+# Zola's elasticlunr stemmer does not support Vietnamese yet
+build_search_index = false
+
+[extra]
+# Typography & theme
+override_serif_with_sans = true
+theme_switcher = true
+default_theme = ""
+skin = "teal"
+browser_theme_color = "#087e96"
+
+# Disable Latin-only font subsetting so Vietnamese diacritics render cleanly
+enable_subset = false
+
+# Default self-referencing canonical URL for SEO; override per-post via [extra].canonical_url
+base_canonical_url = "https://blog.hoannv46.net"
+
+# Language switcher: show EN / VI code in header
+show_selected_language_code_in_language_switcher = true
+
+# Technical reading experience
+copy_button = true
+force_codeblock_ltr = true
+show_author = false
+show_reading_time = true
+show_date = true
+post_listing_date = "date"
+toc = true
+show_previous_next_article_links = true
+previous_next_article_links_full_width = true
+quick_navigation_buttons = true
+
+# Optional heavy features: off globally, enable per-post in front matter [extra]
+katex = false
+mermaid = false
+serve_local_mermaid = true
+iine = false
+enable_csp = false
+
+# Dates
+long_date_format = "dd MMMM y"
+date_formats = [
+    { lang = "vi", long = "dd/MM/y", short = "dd/MM/y", archive = "dd/MM" },
+]
+separator = "•"
+tag_sorting = "frequency"
+enable_cards_tag_filtering = true
+invert_title_order = true
+
+# Navigation
+menu = [
+    { name = "blog", url = "blog", trailing_slash = true },
+    { name = "projects", url = "projects", trailing_slash = true },
+    { name = "archive", url = "archive", trailing_slash = true },
+    { name = "tags", url = "tags", trailing_slash = true },
+    { name = "about", url = "about", trailing_slash = true },
+]
+
+feed_icon = true
+full_content_in_feed = false
+
+# Social links & ecosystem pointers
+socials = [
+    { name = "github", url = "https://github.com/ruststor", icon = "github" },
+    { name = "reddit", url = "https://www.reddit.com/user/hoannv46", icon = "reddit" },
+]
+
+footer_menu = [
+    { url = "https://ruststor.com", name = "ruststor", trailing_slash = false },
+    { url = "https://ruststorfs.com", name = "ruststorfs", trailing_slash = false },
+    { url = "sitemap.xml", name = "sitemap", trailing_slash = false },
+]
+
+copyright = "© $CURRENT_YEAR $AUTHOR $SEPARATOR Systems & Storage Engineering Notes"
+copyright_translations.vi = "© $CURRENT_YEAR $AUTHOR $SEPARATOR Ghi chép kỹ thuật Hệ thống & Lưu trữ"

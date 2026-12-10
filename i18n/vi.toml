@@ -1,0 +1,96 @@
+language_name = "Tiếng Việt"
+date_locale = "vi_VN"
+full_stop = "."
+
+# Menu items
+blog = "bài viết"
+archive = "lưu trữ"
+tags = "thẻ"
+projects = "dự án"
+about = "giới thiệu"
+contact = "liên hệ"
+privacy = "quyền riêng tư"
+site_statistics = "thống kê"
+sitemap = "sitemap"
+ruststor = "RustStor"
+ruststorfs = "RustStorFS"
+
+# Search
+search = "Tìm kiếm"
+search_icon_title = "Nhấn hoặc dùng $SHORTCUT để tìm kiếm"
+clear_search = "Xóa tìm kiếm"
+zero_results = "Không có kết quả"
+one_results = "$NUMBER kết quả"
+many_results = "$NUMBER kết quả"
+
+# Navigation
+skip_to_content = "Chuyển đến nội dung"
+pinned = "Ghim"
+jump_to_posts = "Xem bài viết"
+read_more = "Đọc tiếp"
+one_posts = "$NUMBER bài viết"
+many_posts = "$NUMBER bài viết"
+prev = "Trước"
+next = "Tiếp"
+of = "trên"
+all_posts = "Tất cả bài viết"
+all_tags = "Tất cả thẻ"
+all_projects = "Tất cả dự án"
+featured_projects = "Dự án nổi bật"
+language_selection = "Chọn ngôn ngữ"
+toggle_mode = "Chuyển sang chế độ $MODE"
+dark = "tối"
+light = "sáng"
+reset_mode = "Về giao diện mặc định"
+
+# Quick navigation buttons
+toggle_toc = "Bật/tắt Mục lục"
+go_to_top = "Lên đầu trang"
+go_to_comments = "Đến phần bình luận"
+
+# Post metadata
+by_author = "Bởi $AUTHOR"
+author_separator = ", "
+author_conjunction = " và "
+draft = "BẢN NHÁP"
+zero_min_read = "<1 phút đọc"
+one_min_read = "$NUMBER phút đọc"
+many_min_read = "$NUMBER phút đọc"
+zero_words = "0 từ"
+one_words = "$NUMBER từ"
+many_words = "$NUMBER từ"
+last_updated_on = "Cập nhật ngày $DATE"
+see_changes = "Xem thay đổi"
+
+# Post body
+table_of_contents = "Mục lục"
+load_comments = "Tải bình luận"
+
+# Copy code block button
+copied = "Đã copy!"
+copy_code_to_clipboard = "Copy đoạn mã"
+
+# iine appreciation button
+like_this_post = "Thích bài viết"
+
+# Footer
+powered_by = "Xây dựng với"
+and = "&"
+site_source = "Mã nguồn"
+
+# 404 error
+page_missing = "Trang bạn tìm không tồn tại"
+translation_missing = "hoặc bài viết này chưa có bản tiếng Việt"
+check_url = "Kiểm tra lại đường dẫn hoặc"
+go_home = "quay về trang chủ"
+
+# Multilingual quotes
+show_original_quote = "Xem nguyên văn"
+show_translation = "Xem bản dịch"
+open_quotation_mark = "“"
+close_quotation_mark = "”"
+
+# Atom feed
+about_feeds = "Đây là web feed (Atom feed). Bạn có thể đăng ký theo dõi bằng cách dán URL này vào trình đọc RSS. Xem thêm tại About Feeds."
+visit_the_site = "Truy cập trang web"
+recent_posts = "Bài viết gần đây"
