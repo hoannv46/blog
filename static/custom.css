@@ -41,3 +41,12 @@ a.lang-pill-item:hover {
     color: var(--background-color);
     cursor: default;
 }
+
+/* Crisp responsive rendering for inline technical SVG diagrams */
+article img[src$=".svg"] {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 12px;
+}

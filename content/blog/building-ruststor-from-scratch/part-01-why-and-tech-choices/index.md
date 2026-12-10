@@ -19,6 +19,8 @@ The trigger was a frustration anyone who operates modern all-NVMe clusters has s
 
 Modern hardware is not slow. The software layer sitting on top of it eats 70-90% of the latency budget.
 
+![4 KiB Write Latency Budget: Hardware vs Traditional SDS Software](latency-budget.svg)
+
 This first post has zero code. Before writing a single struct or syscall, I spent time dissecting four existing storage systems, making five explicit technology bets, and listing the ugly realities I knew I would have to survive.
 
 ## 1. What I Studied (and Deliberately Rejected)
@@ -54,6 +56,8 @@ Longhorn is approachable inside Kubernetes, which is why people like it. For lat
 
 ### The Day-0 Comparison Matrix
 
+![Distributed Block Storage Design Space: Operability vs Tail Latency](storage-landscape.svg)
+
 | Dimension | Ceph (BlueStore) | Vitastor | Mayastor (SPDK) | Longhorn | My Day-0 Target |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Language | C++ | C / C++ | Rust + C (SPDK) | Go | Pure Rust core |
@@ -65,6 +69,8 @@ Longhorn is approachable inside Kubernetes, which is why people like it. For lat
 ## 2. Five Day-0 Technology Bets (and Honest Hindsight One Year Later)
 
 Every architecture diagram looks clean before it hits real disks and switches. Looking back a year later, here are the five bets I made on day zero, why I made them, and what actually happened when they met bare-metal hardware:
+
+![Five Day-0 Technology Bets vs One-Year Bare-Metal Reality](five-bets-scorecard.svg)
 
 1. **Bet 1: Rust for the entire storage core.**
    - *Why:* Zero GC pauses like C++, with compile-time ownership checks over caches, async workers, and I/O buffers.

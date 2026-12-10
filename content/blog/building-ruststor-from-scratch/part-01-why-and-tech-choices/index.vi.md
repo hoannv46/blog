@@ -19,6 +19,8 @@ Cú hích đến từ một cảnh tượng rất quen với bất kỳ ai từn
 
 Phần cứng hiện đại không hề chậm. Chính lớp phần mềm ngồi phía trên đang nuốt mất 70-90% ngân sách độ trễ.
 
+![Ngân sách độ trễ ghi 4 KiB: Phần cứng vs Phần mềm SDS truyền thống](latency-budget.svg)
+
 Bài mở đầu này **chưa có dòng code nào**. Trước khi gõ một struct hay một syscall đầu tiên, tôi đã dành thời gian mổ xẻ 4 hệ thống lưu trữ có thật, đặt ra 5 ván cược công nghệ rõ ràng, và gạch đầu dòng những thực tế phũ phàng biết chắc mình phải vượt qua.
 
 ## 1. Những hệ thống tôi đã mổ xẻ (học gì và cố tình né gì)
@@ -54,6 +56,8 @@ Longhorn rất dễ cài trong Kubernetes, nhưng với workload database nhạy
 
 ### Bảng đối chiếu từ ghi chép Ngày 0
 
+![Bản đồ thiết kế lưu trữ phân tán: Vận hành Linux-Native vs Đuôi độ trễ](storage-landscape.svg)
+
 | Tiêu chí | Ceph (BlueStore) | Vitastor | Mayastor (SPDK) | Longhorn | Mục tiêu Ngày 0 của tôi |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Ngôn ngữ | C++ | C / C++ | Rust + C (SPDK) | Go | Thuần Rust ở lõi |
@@ -65,6 +69,8 @@ Longhorn rất dễ cài trong Kubernetes, nhưng với workload database nhạy
 ## 2. Năm ván cược công nghệ Ngày 0 (và sự thật phũ phàng sau 1 năm)
 
 Sơ đồ kiến trúc nào trên giấy cũng đẹp cho đến khi cắm vào ổ đĩa và switch thật. Nhìn lại sau 1 năm, đây là 5 ván cược ngày đầu của tôi, lý do chọn chúng, và kết cục thực tế khi chạy trên máy chủ vật lý:
+
+![Tổng kết 5 ván cược công nghệ Ngày 0 sau 1 năm chạy trên máy chủ vật lý](five-bets-scorecard.svg)
 
 1. **Ván cược 1: Dùng Rust cho toàn bộ phần lõi.**
    - *Lý do:* Không có GC pause như Go, lại có kiểm tra quyền sở hữu bộ nhớ lúc biên dịch cho cache, worker async và buffer I/O.
