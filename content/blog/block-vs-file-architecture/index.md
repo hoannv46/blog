@@ -13,7 +13,7 @@ toc = true
 # canonical_url = "https://ruststor.com/blog/your-original-slug/"
 +++
 
-When you already have a working distributed block storage engine, the obvious temptation is to bolt a metadata server on top of it and call it a distributed filesystem. We tried thinking through that path and ended up throwing it out.
+When you already have a working distributed block storage engine, the obvious temptation is to bolt a metadata server on top of it and call it a distributed filesystem. I tried thinking through that path and ended up throwing it out.
 
 Block workloads (databases, VM root volumes, Kubernetes RWO) and shared file/AI workloads (millions of small files, Kubernetes RWX, OpenStack Manila, PyTorch data loaders) pull almost every architectural knob in opposite directions.
 

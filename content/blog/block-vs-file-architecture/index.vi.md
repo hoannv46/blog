@@ -13,7 +13,7 @@ toc = true
 # canonical_url = "https://ruststor.com/blog/your-original-slug/"
 +++
 
-Khi đã có sẵn một block storage engine chạy ổn định, phản xạ tự nhiên là dựng thêm một lớp metadata server lên trên rồi gọi đó là distributed filesystem. Chúng tôi từng cân nhắc hướng đó, nhưng cuối cùng quyết định bỏ đi và thiết kế lại từ gốc.
+Khi đã có sẵn một block storage engine chạy ổn định, phản xạ tự nhiên là dựng thêm một lớp metadata server lên trên rồi gọi đó là distributed filesystem. Tôi từng cân nhắc hướng đó, nhưng cuối cùng quyết định bỏ đi và thiết kế lại từ gốc.
 
 Workload block (database OLTP, đĩa ảo KVM, Kubernetes RWO) và workload file/AI (hàng triệu file nhỏ, Kubernetes RWX, OpenStack Manila, PyTorch data loader) kéo gần như mọi quyết định kiến trúc về hai phía ngược nhau.
 
