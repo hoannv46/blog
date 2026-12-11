@@ -20,7 +20,7 @@ Minh bạch ngay từ đầu: lõi storage engine của RustStor là mã nguồn
 
 #### Chặng 1: Nền tảng & Lõi NVMe đơn node
 1. **[Phần 1: Vì sao lại làm thêm một block storage? Mổ xẻ Ceph, Vitastor, Mayastor, Longhorn, 5 ván cược ngày đầu và những thứ sau này vỡ trận.](@/blog/building-ruststor-from-scratch/part-01-why-and-tech-choices/index.vi.md)**
-2. **Phần 2** *(sắp ra mắt)*: Bản vẽ Ngày 0 (`00_system_design_spec`), bài thử `io_uring` 60 dòng, cú va `EINVAL` với `O_DIRECT`, `AlignedBuffer` và `Bytes`/`BytesMut`.
+2. **[Phần 2: Bản vẽ Ngày 0 (`00_system_design_spec`), bài thử `io_uring` 60 dòng, cú va `EINVAL` với `O_DIRECT`, `AlignedBuffer` và `Bytes`/`BytesMut`.](@/blog/building-ruststor-from-scratch/part-02-day0-blueprint-and-iouring/index.vi.md)**
 3. **Phần 3** *(sắp ra mắt)*: Tự viết WAL từ đầu: từ file phân đoạn sang Raw Device Ring Buffer, cặp Superblock Primary/Backup và khôi phục sau `kill -9`.
 4. **Phần 4** *(sắp ra mắt)*: Metadata cục bộ và cấp phát đĩa: chọn `redb` + `rkyv`, thiết kế `BitmapAllocator` và ghép thành `LocalObjectStore`.
 
