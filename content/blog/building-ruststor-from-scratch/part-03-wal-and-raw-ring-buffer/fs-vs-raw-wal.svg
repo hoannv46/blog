@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Filesystem Segmented WAL vs Raw Device Ring Buffer Comparison">
+  <defs>
+    <linearGradient id="p3bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="340" rx="14" fill="url(#p3bg3)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">DAY-3 REFACTOR · DEC 12 VS. DEC 15, 2025</text>
+  <text x="36" y="66" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700">Why I Threw Away Segmented WAL Files After Just 3 Days</text>
+
+  <!-- Left Card: Filesystem Segmented WAL -->
+  <rect x="36" y="92" width="388" height="218" rx="10" fill="#2a1215" stroke="#f87171" stroke-width="1.5"/>
+  <text x="56" y="120" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="13" font-weight="700">BEFORE · Filesystem Segmented WAL</text>
+  <text x="56" y="140" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11">Path: App -&gt; VFS -&gt; ext4/XFS -&gt; JBD2 -&gt; Block -&gt; NVMe</text>
+  <line x1="56" y1="152" x2="404" y2="152" stroke="#4c1d24" stroke-width="1"/>
+  <text x="56" y="176" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Rotation creates new files (wal_001.log, wal_002.log)</text>
+  <text x="56" y="200" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Depends on std::fs::read_dir and PathBuf</text>
+  <text x="56" y="224" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Hidden JBD2 journal &amp; inode lock P99 spikes</text>
+  <text x="56" y="248" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">• Impossible to run directly on raw /dev/nvme0n1</text>
+  <text x="56" y="286" fill="#f87171" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STATUS: THROWN AWAY ON DEC 15</text>
+
+  <!-- Right Card: Raw Device Ring Buffer -->
+  <rect x="456" y="92" width="388" height="218" rx="10" fill="#0f2f38" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="476" y="120" fill="#5eead4" font-family="ui-monospace, monospace" font-size="13" font-weight="700">AFTER · Raw Device Ring Buffer WAL</text>
+  <text x="476" y="140" fill="#99f6e4" font-family="ui-monospace, monospace" font-size="11">Path: App -&gt; BlockDevice (O_DIRECT) -&gt; Block -&gt; NVMe</text>
+  <line x1="476" y1="152" x2="824" y2="152" stroke="#1e4e5a" stroke-width="1"/>
+  <text x="476" y="176" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Fixed pre-allocated circular LBA range (wrap-around)</text>
+  <text x="476" y="200" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Zero std::fs or PathBuf dependency inside WAL</text>
+  <text x="476" y="224" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">• Deterministic P99 (no FS journal or extent tree)</text>
+  <text x="476" y="248" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="12">• Works identically on MockDevice or raw /dev/nvme0n1</text>
+  <text x="476" y="286" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STATUS: FOUNDATION FOR PHASE 3+ (RSDISK01)</text>
+</svg>
