@@ -42,13 +42,24 @@ a.lang-pill-item:hover {
     cursor: default;
 }
 
-/* Crisp responsive rendering for inline technical SVG diagrams */
-article img[src$=".svg"] {
+/* Crisp responsive rendering for inline diagrams and event images */
+article img[src$=".svg"],
+article img[src$=".jpg"],
+article img[src$=".png"] {
     display: block;
-    width: 100%;
+    max-width: 100%;
     height: auto;
     margin: 1.5rem auto;
     border-radius: 12px;
+}
+
+article img[src$=".svg"] {
+    width: 100%;
+}
+
+article img[src$=".jpg"],
+article img[src$=".png"] {
+    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
 }
 
 /* Visible tag pills on post listings, post headers, and series cards */
