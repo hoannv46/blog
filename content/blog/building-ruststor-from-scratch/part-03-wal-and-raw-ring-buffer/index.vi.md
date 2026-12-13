@@ -31,7 +31,7 @@ Mỗi bản ghi dùng một header nhị phân cố định 20 byte đi kèm pay
 
 ![Định dạng nhị phân bản ghi WAL và cơ chế cắt bỏ bản ghi lỗi khi khôi phục crash](wal-record-format.svg)
 
-Viết xong phần ghi/đọc cho luồng bình thường chỉ mất vài tiếng. Nhưng khi tôi dừng lại đối chiếu với các kịch bản sập nguồn thật (`06_wal_gap_analysis.md`), tôi lập tức phát hiện hai điểm mù trong chính bộ test của mình:
+Viết xong phần ghi/đọc cho luồng bình thường chỉ mất vài tiếng. Nhưng khi tôi dừng lại đối chiếu với các kịch bản sập nguồn thật, tôi lập tức phát hiện hai điểm mù trong chính bộ test của mình:
 
 1. **Chưa hề test ghi dở (torn / partial write).** Khi mất điện hoặc dính `kill -9`, file hiếm khi hỏng đẹp đẽ trọn vẹn 1 bản ghi. Thực tế file thường bị cắt ngang ngay sau 20 byte header hoặc giữa chừng payload. Logic khôi phục bắt buộc phải nhận diện lỗi đọc thiếu (unexpected EOF) là bản ghi chưa kịp `sync()`, bỏ qua nó và trả về nguyên vẹn tất cả các bản ghi hợp lệ đứng trước.
 2. **Test hỏng dữ liệu giữa log còn quá sơ sài.** Test đầu tiên của tôi chỉ ghi đúng 1 bản ghi rồi lật 1 bit. Trong thực tế, nếu Entry 1 hợp lệ, Entry 2 sai CRC32 và phía sau còn Entry 3, bộ khôi phục phải dừng sạch ở Entry 1 chứ không được panic hay âm thầm nhảy cóc sang Entry 3.
@@ -40,7 +40,7 @@ Bổ sung ngay hai bài test `test_wal_partial_write` và `test_wal_mid_corrupti
 
 ## 2. Vì sao tôi đập bỏ file WAL phân đoạn chỉ sau 3 ngày
 
-Ngày 15/12, ngay sau khi làm xong rotation cho các file WAL, tôi ngồi so sánh thẳng **Filesystem + `O_DIRECT`** với **Raw Block Device** (`/dev/nvme0n1`) (`09_fs_vs_raw_comparison.md` và `10_raw_device_architecture.md`).
+Ngày 15/12, ngay sau khi làm xong rotation cho các file WAL, tôi ngồi so sánh thẳng **Filesystem + `O_DIRECT`** với **Raw Block Device** (`/dev/nvme0n1`).
 
 Có một thực tế khá bất ngờ khi xem các benchmark Linux 5.x/6.x: thông lượng thuần của XFS bật `O_DIRECT` chỉ chậm hơn raw device khoảng **3-5%**. Tức là tốc độ tuần tự thuần túy **không phải** lý do tôi bỏ filesystem.
 
@@ -58,7 +58,7 @@ Vì vậy ngày 15/12, tôi xóa sạch toàn bộ phụ thuộc `std::fs` và `
 
 Khi bỏ filesystem, OSD cần một mỏ neo cố định trên đĩa để biết vùng WAL bắt đầu ở đâu, dung lượng bao nhiêu, và con trỏ đọc/ghi (`ring_tail`, `ring_head`) đang đứng tại vị trí nào trước khi sập nguồn.
 
-Học theo cách nhân bản label của Ceph BlueStore và phân vùng cố định của Vitastor (`12_industry_comparison_raw_device.md`), tôi chia bố cục đĩa thô như sau:
+Học theo cách nhân bản label của Ceph BlueStore và phân vùng cố định của Vitastor, tôi chia bố cục đĩa thô như sau:
 
 ![Bố cục vật lý trên ổ NVMe thô: Primary Superblock, WAL Ring Buffer, Data Region và Backup Superblock](raw-disk-layout.svg)
 
@@ -96,7 +96,7 @@ Nhờ `Wal` chỉ làm việc qua `Arc<dyn BlockDevice>`, toàn bộ bài test g
 
 ## 4. Ba giới hạn thẳng thắn khi kết thúc Giai đoạn 2
 
-Đọc lại bản tự đánh giá kiến trúc Giai đoạn 2 (`13_phase_2_architecture_review.md`), raw WAL này đủ vững để làm nền xây Object Store, **nhưng vẫn còn rất xa bản hoàn thiện**. Ba điểm nghẽn lộ rõ ngay lúc đó:
+Đọc lại bản tự đánh giá kiến trúc Giai đoạn 2, raw WAL này đủ vững để làm nền xây Object Store, **nhưng vẫn còn rất xa bản hoàn thiện**. Ba điểm nghẽn lộ rõ ngay lúc đó:
 
 1. **Một khóa `tokio::sync::Mutex` bọc toàn bộ WAL:** Giữ async lock qua cả `Superblock + PageBuffer + Index` trong lúc đợi ghi đĩa giúp thứ tự luôn an toàn và dễ hiểu, nhưng tuần tự hóa toàn bộ luồng ghi vào một ổ NVMe. (Các đợt tối ưu sau này đã thay bằng WAL chia shard thread-per-core và `SyncCoalescer`.)
 2. **Khuếch đại ghi ở trang đuôi khi `sync()` dày đặc:** Đệm 0 và ghi đè lại đúng trang 4 KiB cuối mỗi lần gọi `sync()` giúp thỏa mãn `O_DIRECT`, nhưng tốn thêm chu kỳ ghi NAND nếu chưa gộp nhóm commit (group commit).

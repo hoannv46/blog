@@ -15,11 +15,11 @@ toc = true
 
 Quyết định kỹ thuật quan trọng nhất trong ngày đầu tiên không phải là chọn crate nào, mà là quyết định **nên xây cái gì trước** và cố tình bỏ qua cái gì.
 
-## 1. Bản vẽ Ngày 0 (`00_system_design_spec`) và kỷ luật xây từ dưới lên
+## 1. Bản vẽ Ngày 0 và kỷ luật xây từ dưới lên
 
 Một cách rất nhanh để các dự án distributed storage chết yểu là đi từ trên xuống: mất cả tháng dựng gRPC API, bầu chọn Raft và bộ CLI hoành tráng trong khi tầng lưu trữ bên dưới vẫn chỉ là một `HashMap` giả trên RAM. Mọi thứ trông chạy mượt khi demo, cho tới ngày cắm ổ NVMe thật vào thì lỗi căn chỉnh `O_DIRECT`, độ trễ `fdatasync` và khôi phục sau crash ép bạn đập lại nửa codebase.
 
-Vì vậy tôi viết ra một bản vẽ kiến trúc gọn đúng một trang (`00_system_design_spec`) giữ cho Control Plane hoàn toàn đứng ngoài đường I/O 4 KiB, và tự khóa mình vào một danh sách công việc đi chặt từ dưới lên (`01_architecture_tasks`):
+Vì vậy tôi viết ra một bản vẽ kiến trúc gọn đúng một trang giữ cho Control Plane hoàn toàn đứng ngoài đường I/O 4 KiB, và tự khóa mình vào một danh sách công việc đi chặt từ dưới lên:
 
 ![Bản vẽ kiến trúc Ngày 0: OSD-Centric và WAL-First](day0-architecture.svg)
 
@@ -34,7 +34,7 @@ Nếu một node đơn còn chưa đọc, ghi, flush và sống sót sau `kill -
 
 ## 2. Chạm tay trực tiếp vào Linux `io_uring` trước khi viết bất kỳ lớp trừu tượng nào
 
-Trước cả khi thiết kế `trait BlockDevice`, tôi tạo một thư mục thử nghiệm độc lập (`research/iouring`) với đúng một mục tiêu: chứng minh mình thực sự hiểu vòng đệm `io_uring` ở tầng thấp trước khi bọc nó vào các lớp async Rust.
+Trước cả khi thiết kế `trait BlockDevice`, tôi tạo một bản thử nghiệm `io_uring` độc lập với đúng một mục tiêu: chứng minh mình thực sự hiểu vòng đệm `io_uring` ở tầng thấp trước khi bọc nó vào các lớp async Rust.
 
 Với các lệnh `read()` và `write()` đồng bộ truyền thống, mỗi thao tác I/O phải trả giá một syscall và một lần chuyển ngữ cảnh vào kernel. Với `io_uring`, user space và kernel Linux chia sẻ trực tiếp hai vòng đệm (ring buffer) trên bộ nhớ:
 
@@ -43,7 +43,7 @@ Với các lệnh `read()` và `write()` đồng bộ truyền thống, mỗi th
 
 ![Cơ chế vòng đệm chia sẻ Submission Queue và Completion Queue của Linux io_uring](iouring-sq-cq.svg)
 
-File code đầu tiên của tôi (`research/iouring/src/main.rs`) chỉ dài 60 dòng Rust thuần dùng crate `io-uring`: đọc `hello.txt` qua vòng SQ/CQ rồi ghi đúng số byte đó sang `output.txt`:
+File code thử nghiệm đầu tiên của tôi chỉ dài 60 dòng Rust thuần dùng crate `io-uring`: đọc `hello.txt` qua vòng SQ/CQ rồi ghi đúng số byte đó sang `output.txt`:
 
 ```rust
 use io_uring::{opcode, types, IoUring};
@@ -102,7 +102,7 @@ fn main() -> std::io::Result<()> {
 }
 ```
 
-Ngay sau đó, tôi viết thêm một benchmark bằng `criterion` (`benches/io_benchmark.rs`) so sánh `FileExt::read_at` đồng bộ với `io_uring` gom lô (`BATCH_SIZE = 128`), đọc ngẫu nhiên 4 KiB có bật `O_DIRECT` trên file 100 MiB.
+Ngay sau đó, tôi viết thêm một benchmark bằng `criterion` so sánh `FileExt::read_at` đồng bộ với `io_uring` gom lô (`BATCH_SIZE = 128`), đọc ngẫu nhiên 4 KiB có bật `O_DIRECT` trên file 100 MiB.
 
 Hai bài học lộ ra ngay lập tức:
 1. **`unsafe` xuất hiện từ dòng đầu tiên.** Ngay khi bạn đưa `buf.as_mut_ptr()` vào một SQE, borrow checker của Rust không còn biết kernel đang giữ địa chỉ đó. Nếu code của bạn drop hoặc di chuyển `buf` trước khi CQE tương ứng quay về, bộ điều khiển NVMe sẽ vô tư ghi DMA đè thẳng lên vùng nhớ đã giải phóng.
@@ -110,7 +110,7 @@ Hai bài học lộ ra ngay lập tức:
 
 ## 3. Bốn bức tường thực tế va phải ngay trong 4 tiếng code đầu tiên
 
-Khi chuyển từ bài thử nhỏ đó sang viết crate `storage` thật (`BlockDevice`, `MockDevice`, `NvmeDevice`), tôi lập tức dính 4 cái bẫy lập trình hệ thống rất kinh điển (được tôi ghi chép lại nguyên văn trong `02_block_engine_design.md`):
+Khi chuyển từ bài thử nhỏ đó sang viết crate `storage` thật (`BlockDevice`, `MockDevice`, `NvmeDevice`), tôi lập tức dính 4 cái bẫy lập trình hệ thống rất kinh điển:
 
 ### Bức tường 1: Lỗi `EINVAL` ngay khi bật `O_DIRECT`
 I/O thông thường đi qua Linux page cache sẽ che giấu độ trễ thật của đĩa cho đến khi kernel đẩy dirty pages xuống đĩa và làm khựng hệ thống trên 50ms. Để bỏ qua page cache, bạn phải mở file hoặc thiết bị block với cờ `libc::O_DIRECT`.

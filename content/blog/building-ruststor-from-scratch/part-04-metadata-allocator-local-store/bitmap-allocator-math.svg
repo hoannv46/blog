@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="Chunked Bitmap Allocator: Constant 32 MB RAM per 1 TB NVMe and Implicit Coalescing">
+  <defs>
+    <linearGradient id="p4bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="390" rx="14" fill="url(#p4bg2)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">SPACE MANAGEMENT · BITMAP ALLOCATOR VS. FREE LIST</text>
+  <text x="36" y="66" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700">Why a Chunked Bitmap Beats an Extent Free List on Fragmented Disks</text>
+
+  <!-- Bit strip visualization -->
+  <rect x="36" y="92" width="808" height="104" rx="10" fill="#132036" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="54" y="116" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1 BIT PER 4 KiB BLOCK  ·  0 = FREE   1 = USED  ·  CPU SCANS 64 BITS (256 KiB) PER INSTRUCTION</text>
+
+  <!-- 16 bit boxes -->
+  <g font-family="ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="54"  y="130" width="42" height="36" rx="5" fill="#0f2f38" stroke="#2dd4bf"/><text x="75"  y="153" fill="#5eead4">1</text>
+    <rect x="102" y="130" width="42" height="36" rx="5" fill="#0f2f38" stroke="#2dd4bf"/><text x="123" y="153" fill="#5eead4">1</text>
+    <rect x="150" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="171" y="153" fill="#94a3b8">0</text>
+    <rect x="198" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="219" y="153" fill="#94a3b8">0</text>
+    <rect x="246" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="267" y="153" fill="#94a3b8">0</text>
+    <rect x="294" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="315" y="153" fill="#94a3b8">0</text>
+    <rect x="342" y="130" width="42" height="36" rx="5" fill="#0f2f38" stroke="#2dd4bf"/><text x="363" y="153" fill="#5eead4">1</text>
+    <rect x="390" y="130" width="42" height="36" rx="5" fill="#0f2f38" stroke="#2dd4bf"/><text x="411" y="153" fill="#5eead4">1</text>
+    <rect x="438" y="130" width="42" height="36" rx="5" fill="#0f2f38" stroke="#2dd4bf"/><text x="459" y="153" fill="#5eead4">1</text>
+    <rect x="486" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="507" y="153" fill="#94a3b8">0</text>
+    <rect x="534" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="555" y="153" fill="#94a3b8">0</text>
+    <rect x="582" y="130" width="42" height="36" rx="5" fill="#0f2f38" stroke="#2dd4bf"/><text x="603" y="153" fill="#5eead4">1</text>
+    <rect x="630" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="651" y="153" fill="#94a3b8">0</text>
+    <rect x="678" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="699" y="153" fill="#94a3b8">0</text>
+    <rect x="726" y="130" width="42" height="36" rx="5" fill="#1e293b" stroke="#475569"/><text x="747" y="153" fill="#94a3b8">0</text>
+    <rect x="774" y="130" width="52" height="36" rx="5" fill="#172554" stroke="#38bdf8"/><text x="800" y="153" fill="#7dd3fc">...</text>
+  </g>
+  <text x="243" y="185" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">First-Fit picks 4 contiguous 0s (16 KiB extent)</text>
+  <text x="624" y="185" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">Freeing a bit auto-coalesces neighbors (no tree merge)</text>
+
+  <!-- Left Box: Constant RAM Math -->
+  <rect x="36" y="216" width="394" height="142" rx="10" fill="#0f2f38" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="54" y="244" fill="#5eead4" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">CONSTANT RAM (SOLVES FRAGMENTATION OOM)</text>
+  <text x="54" y="272" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">1 TB Disk / 4 KiB Block = 268,435,456 bits</text>
+  <text x="54" y="298" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700">= 32 MB Fixed RAM (Even at 99% Fragmented)</text>
+  <text x="54" y="324" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Ceph's legacy extent-based "Stupid Allocator" blew up OSD</text>
+  <text x="54" y="342" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">RAM as disks aged; bitmaps keep RAM flat forever.</text>
+
+  <!-- Right Box: Redb Persistence -->
+  <rect x="450" y="216" width="394" height="142" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="468" y="244" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">CHUNKED PERSISTENCE IN REDB</text>
+  <text x="468" y="272" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">Table: ChunkID (u32) -&gt; BitmapBlob (bytes)</text>
+  <text x="468" y="298" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="12">• Hot bitmap chunks stay cached in RAM for fast scans</text>
+  <text x="468" y="320" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="12">• Dirty chunks flush atomically with ObjectMetadata</text>
+  <text x="468" y="342" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="11.2">• Bounded in Data Region (never touches Backup SB)</text>
+</svg>

@@ -20,9 +20,9 @@ Full disclosure: the production core of RustStor is proprietary (while the OpenS
 
 #### Act 1: Foundations and Single-Node NVMe Core
 1. **[Part 1: Why build another block store? Studying Ceph, Vitastor, Mayastor, and Longhorn, five Day-0 bets, and what broke later.](@/blog/building-ruststor-from-scratch/part-01-why-and-tech-choices/index.md)**
-2. **[Part 2: The Day-0 blueprint (`00_system_design_spec`), a 60-line Linux `io_uring` experiment, `O_DIRECT` `EINVAL`, `AlignedBuffer`, and `Bytes`/`BytesMut`.](@/blog/building-ruststor-from-scratch/part-02-day0-blueprint-and-iouring/index.md)**
+2. **[Part 2: The Day-0 blueprint, a 60-line Linux `io_uring` experiment, `O_DIRECT` `EINVAL`, `AlignedBuffer`, and `Bytes`/`BytesMut`.](@/blog/building-ruststor-from-scratch/part-02-day0-blueprint-and-iouring/index.md)**
 3. **[Part 3: Building a Write-Ahead Log from scratch: from segmented files to a raw-device ring buffer, primary/backup superblocks, and `kill -9` recovery.](@/blog/building-ruststor-from-scratch/part-03-wal-and-raw-ring-buffer/index.md)**
-4. **Part 4** *(upcoming)*: Local metadata and space allocation: `redb` + `rkyv`, designing a persistent `BitmapAllocator`, and assembling `LocalObjectStore`.
+4. **[Part 4: Local metadata and space allocation: `redb` + `rkyv`, designing a persistent `BitmapAllocator`, and assembling `LocalObjectStore`.](@/blog/building-ruststor-from-scratch/part-04-metadata-allocator-local-store/index.md)**
 
 #### Act 2: Going Distributed
 5. **Part 5** *(upcoming)*: Network and replication: QUIC (`quinn`), zero-copy `rkyv`, WAL-first parallel replication, and my first real deadlocks.

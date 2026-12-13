@@ -76,5 +76,5 @@
   <line x1="634" y1="256" x2="570" y2="256" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrT2)"/>
   <line x1="314" y1="256" x2="250" y2="256" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrT2)"/>
 
-  <text x="36" y="352" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">From research/iouring/docs/explanation.md &amp; benches/io_benchmark.rs · hoannv46.net</text>
+  <text x="36" y="352" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">Linux io_uring O_DIRECT batching flow (128-SQE ring) · hoannv46.net</text>
 </svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" role="img" aria-label="Metadata Store Decision: RocksDB vs Sled vs Redb vs Custom In-Memory WAL">
+  <defs>
+    <linearGradient id="p4bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="380" rx="14" fill="url(#p4bg1)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">ARCHITECTURE DECISION · LOCAL METADATA ENGINE (DEC 15, 2025)</text>
+  <text x="36" y="66" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700">Picking a Local Metadata Store: 80% of the Benefit with 1% of the Code</text>
+
+  <!-- Card 1: RocksDB -->
+  <rect x="36" y="92" width="192" height="248" rx="10" fill="#2a1215" stroke="#f87171" stroke-width="1.4"/>
+  <text x="52" y="120" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="15" font-weight="700">RocksDB</text>
+  <text x="52" y="138" fill="#fecaca" font-family="ui-monospace, monospace" font-size="10.5">C++ · LSM-Tree</text>
+  <line x1="52" y1="150" x2="212" y2="150" stroke="#4c1d24" stroke-width="1"/>
+  <text x="52" y="174" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">+ Huge write speed</text>
+  <text x="52" y="196" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">- Compaction stalls</text>
+  <text x="52" y="218" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">- Heavy C++ FFI build</text>
+  <text x="52" y="240" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">- Unpredictable P99</text>
+  <rect x="52" y="294" width="160" height="28" rx="6" fill="#450a0a" stroke="#f87171" stroke-width="1"/>
+  <text x="132" y="312" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">REJECTED</text>
+
+  <!-- Card 2: Sled -->
+  <rect x="242" y="92" width="192" height="248" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+  <text x="258" y="120" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Sled</text>
+  <text x="258" y="138" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Rust · BW-Tree</text>
+  <line x1="258" y1="150" x2="418" y2="150" stroke="#334155" stroke-width="1"/>
+  <text x="258" y="174" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">+ Pure Rust API</text>
+  <text x="258" y="196" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">- Stalled maintenance</text>
+  <text x="258" y="218" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">- Stability risks</text>
+  <text x="258" y="240" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">- Variable latency</text>
+  <rect x="258" y="294" width="160" height="28" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+  <text x="338" y="312" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">REJECTED</text>
+
+  <!-- Card 3: Redb (Selected) -->
+  <rect x="448" y="92" width="192" height="248" rx="10" fill="#0f2f38" stroke="#2dd4bf" stroke-width="2.2"/>
+  <text x="464" y="120" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="15" font-weight="700">redb</text>
+  <text x="464" y="138" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10.5">Pure Rust · CoW B-Tree</text>
+  <line x1="464" y1="150" x2="624" y2="150" stroke="#1e4e5a" stroke-width="1"/>
+  <text x="464" y="174" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="12">+ ACID transactions</text>
+  <text x="464" y="196" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="12">+ Zero compaction</text>
+  <text x="464" y="218" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="12">+ Stable, fast reads</text>
+  <text x="464" y="240" fill="#fcd34d" font-family="system-ui, sans-serif" font-size="12">- Single writer / CoW</text>
+  <rect x="464" y="294" width="160" height="28" rx="6" fill="#064e3b" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="544" y="312" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">SELECTED · PHASE 3</text>
+
+  <!-- Card 4: Custom In-Memory + WAL -->
+  <rect x="654" y="92" width="190" height="248" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="670" y="120" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Custom RAM+WAL</text>
+  <text x="670" y="138" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">Vitastor-style Ideal</text>
+  <line x1="670" y1="150" x2="828" y2="150" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="670" y="174" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">+ RAM-speed lookups</text>
+  <text x="670" y="196" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12">+ Lowest write amp</text>
+  <text x="670" y="218" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="12">- Months to build safe</text>
+  <text x="670" y="240" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="12">- Manual checkpoints</text>
+  <rect x="670" y="294" width="158" height="28" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="749" y="312" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">DEFERRED · PHASE 5+</text>
+
+  <text x="36" y="364" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">Both Object Metadata and Bitmap Allocator chunks commit atomically inside the same redb WriteTransaction</text>
+</svg>

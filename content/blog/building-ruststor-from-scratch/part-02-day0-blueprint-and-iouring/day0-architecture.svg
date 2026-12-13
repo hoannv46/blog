@@ -18,7 +18,7 @@
   <rect width="880" height="430" rx="14" fill="url(#p2bg1)" stroke="#1e293b" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="36" y="40" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">00_SYSTEM_DESIGN_SPEC · DAY-0 BLUEPRINT</text>
+  <text x="36" y="40" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">DAY-0 ARCHITECTURE BLUEPRINT · LAYER I-IV</text>
   <text x="36" y="66" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700">OSD-Centric, WAL-First: Control Plane Never Sits on the 4 KiB Data Path</text>
 
   <!-- Client Box -->

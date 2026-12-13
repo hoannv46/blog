@@ -31,7 +31,7 @@ Every entry used a simple 20-byte fixed header followed by raw payload bytes:
 
 ![WAL Binary Record Format and Crash Recovery Truncation Handling](wal-record-format.svg)
 
-Writing and reading entries back in happy-path tests took only a few hours. Then I stopped and ran a gap analysis (`06_wal_gap_analysis.md`) against real database crash scenarios, and immediately caught two blind spots in my own tests:
+Writing and reading entries back in happy-path tests took only a few hours. Then I stopped and audited my WAL against real database crash scenarios, and immediately caught two blind spots in my own tests:
 
 1. **Torn / partial writes were completely untested.** A real power loss or `kill -9` rarely corrupts a neat single-entry test file. Usually the disk ends abruptly right after the 20-byte header, or halfway through the payload. Recovery must treat an unexpected EOF as a torn tail write, discard that unacknowledged record, and cleanly return all preceding valid entries.
 2. **Mid-log bit-rot handling was naive.** My first corruption test only wrote one entry and flipped a bit in it. If Entry 1 is valid, Entry 2 has a bad CRC32, and Entry 3 follows after it, recovery must stop cleanly at Entry 1 instead of crashing or silently skipping over Entry 2.
@@ -40,7 +40,7 @@ Adding explicit `test_wal_partial_write` and `test_wal_mid_corruption` cases cau
 
 ## 2. Why I Threw Away Segmented WAL Files After 3 Days
 
-On December 15, right after getting segmented WAL files and rotation working, I stepped back and compared **Filesystem + `O_DIRECT`** against a **Raw Block Device** (`/dev/nvme0n1`) (`09_fs_vs_raw_comparison.md` and `10_raw_device_architecture.md`).
+On December 15, right after getting segmented WAL files and rotation working, I stepped back and compared **Filesystem + `O_DIRECT`** against a **Raw Block Device** (`/dev/nvme0n1`).
 
 Here is an honest fact that surprised me when checking Linux 5.x/6.x benchmarks: raw throughput on modern XFS with `O_DIRECT` is only **3-5% slower** than a raw block device. So raw sequential speed alone was **not** the reason I threw away the filesystem WAL.
 
@@ -58,7 +58,7 @@ So on December 15, I deleted all `std::fs` and `PathBuf` dependencies from the W
 
 Without a filesystem, the OSD needs a fixed anchor on disk so it knows where the WAL starts, how big it is, and where the active read/write pointers (`ring_tail`, `ring_head`) were before a crash.
 
-Inspired by Ceph BlueStore's multi-copy labels and Vitastor's fixed regions (`12_industry_comparison_raw_device.md`), I laid out the raw device like this:
+Inspired by Ceph BlueStore's multi-copy labels and Vitastor's fixed regions, I laid out the raw device like this:
 
 ![Raw NVMe Block Device Physical Layout: Primary Superblock, WAL Ring Buffer, Data Region, Backup Superblock](raw-disk-layout.svg)
 
@@ -96,7 +96,7 @@ Because `Wal` only talks to `Arc<dyn BlockDevice>`, the exact same ring-buffer w
 
 ## 4. Honest Limitations at the End of Phase 2
 
-Looking back at my Phase 2 architecture review (`13_phase_2_architecture_review.md`), this raw WAL was solid enough to build an Object Store on top of, **but it was far from done**. Three real bottlenecks were already obvious:
+Looking back at my Phase 2 architecture review, this raw WAL was solid enough to build an Object Store on top of, **but it was far from done**. Three real bottlenecks were already obvious:
 
 1. **Single `tokio::sync::Mutex` around the WAL:** Holding an async lock across `Superblock + PageBuffer + Index` while awaiting disk I/O kept ordering simple and safe, but serialized all appends to a single NVMe drive. (Later waves replaced this with sharded thread-per-core WALs and a `SyncCoalescer`.)
 2. **Tail-page write amplification on frequent `sync()`:** Zero-padding and rewriting the same partial 4 KiB page on every individual `sync()` satisfies `O_DIRECT` alignment, but burns extra NAND writes without group commit batching.

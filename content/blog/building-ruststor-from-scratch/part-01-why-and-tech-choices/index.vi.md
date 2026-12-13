@@ -25,7 +25,7 @@ Bài mở đầu này **chưa có dòng code nào**. Trước khi gõ một stru
 
 ## 1. Những hệ thống tôi đã mổ xẻ (học gì và cố tình né gì)
 
-Không ai tự nghĩ ra một storage engine từ hư vô. Gần như mọi quyết định trong các bản thiết kế đầu tiên của tôi (`00_system_design_spec` và `02_block_engine_design`) đều bắt nguồn từ việc so sánh 4 dự án lớn:
+Không ai tự nghĩ ra một storage engine từ hư vô. Gần như mọi quyết định trong các bản thiết kế đầu tiên của tôi đều bắt nguồn từ việc so sánh 4 dự án lớn:
 
 ### Ceph (BlueStore): Chuẩn mực về tính đúng đắn, nhưng quá nặng cho độ trễ thấp
 Ceph là thước đo của lưu trữ phân tán mã nguồn mở vì lý do rất rõ ràng. Đọc Ceph giúp tôi giữ lại hai nguyên tắc sống còn:
@@ -102,4 +102,4 @@ Ngoài chuyện chọn crate hay giao thức, có 3 thực tế chi phối toàn
 
 ## Tiếp theo ở Phần 2
 
-Khi bức tranh đối thủ và 5 ván cược đã đặt lên bàn, **Phần 2** sẽ bắt tay vào làm thật: bản vẽ kiến trúc Ngày 0 (`00_system_design_spec`), bài thử `io_uring` 60 dòng đầu tiên bằng Rust, và bức tường đầu tiên tôi húc phải (`EINVAL` khi bật `O_DIRECT`, `AlignedBuffer` và câu chuyện `Bytes`/`BytesMut`).
+Khi bức tranh đối thủ và 5 ván cược đã đặt lên bàn, **Phần 2** sẽ bắt tay vào làm thật: bản vẽ kiến trúc Ngày 0, bài thử `io_uring` 60 dòng đầu tiên bằng Rust, và bức tường đầu tiên tôi húc phải (`EINVAL` khi bật `O_DIRECT`, `AlignedBuffer` và câu chuyện `Bytes`/`BytesMut`).

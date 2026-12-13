@@ -25,7 +25,7 @@ This first post has zero code. Before writing a single struct or syscall, I spen
 
 ## 1. What I Studied (and Deliberately Rejected)
 
-Nobody builds a storage engine from a blank slate. Almost every design choice in my earliest architecture notes (`00_system_design_spec` and `02_block_engine_design`) came from comparing four real systems:
+Nobody builds a storage engine from a blank slate. Almost every design choice in my earliest architecture notes came from comparing four real systems:
 
 ### Ceph (BlueStore): The Blueprint for Correctness, Not Minimal Latency
 Ceph is the gold standard in open-source storage for a reason. Studying it gave me two non-negotiable rules:
@@ -102,4 +102,4 @@ Beyond individual crates and protocols, three realities shaped everything that f
 
 ## Next Up: Part 2
 
-With the reference architectures mapped out and the five bets on the table, **Part 2** gets hands-on: my Day-0 architecture blueprint (`00_system_design_spec`), the 60-line Rust `io_uring` experiment that started the codebase, and the very first wall I slammed into (`EINVAL` on `O_DIRECT`, `AlignedBuffer`, and `Bytes`/`BytesMut`).
+With the reference architectures mapped out and the five bets on the table, **Part 2** gets hands-on: my Day-0 architecture blueprint, the 60-line Rust `io_uring` experiment that started the codebase, and the very first wall I slammed into (`EINVAL` on `O_DIRECT`, `AlignedBuffer`, and `Bytes`/`BytesMut`).

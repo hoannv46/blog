@@ -15,11 +15,11 @@ In [Part 1](@/blog/building-ruststor-from-scratch/part-01-why-and-tech-choices/i
 
 The hardest engineering decision on day one was not which crate to import. It was deciding **what to build first** and what to deliberately ignore.
 
-## 1. The Day-0 Blueprint (`00_system_design_spec`) and Why I Built Bottom-Up
+## 1. The Day-0 Blueprint and Why I Built Bottom-Up
 
 A common way distributed storage projects fail early is building top-down: spending the first month wiring up gRPC endpoints, Raft elections, and fancy cluster CLIs while the storage backend underneath is still a toy `HashMap` in RAM. Everything looks great in demos until you swap in a real NVMe drive, and suddenly `O_DIRECT` alignment, `fdatasync` latency, and crash recovery force a rewrite of half the codebase.
 
-So I wrote a one-page blueprint (`00_system_design_spec`) that kept the Control Plane completely off the hot 4 KiB I/O path, and locked myself into a strict bottom-up checklist (`01_architecture_tasks`):
+So I wrote a one-page architecture blueprint that kept the Control Plane completely off the hot 4 KiB I/O path, and locked myself into a strict bottom-up checklist:
 
 ![Day-0 OSD-Centric and WAL-First Architecture Blueprint](day0-architecture.svg)
 
@@ -34,7 +34,7 @@ If a single node cannot read, write, flush, and survive `kill -9` cleanly on a l
 
 ## 2. Touching Raw Linux `io_uring` Before Writing Any Storage Abstraction
 
-Before designing `trait BlockDevice`, I created a tiny standalone directory (`research/iouring`) with one goal: prove I actually understood how Linux `io_uring` works at the ring-buffer level before wrapping it in async Rust abstractions.
+Before designing `trait BlockDevice`, I created a tiny standalone `io_uring` prototype with one goal: prove I actually understood how Linux `io_uring` works at the ring-buffer level before wrapping it in async Rust abstractions.
 
 With traditional blocking `read()` and `write()` calls, every single I/O pays a syscall and a context switch into the kernel. With `io_uring`, user space and the Linux kernel share two ring buffers in memory:
 
@@ -43,7 +43,7 @@ With traditional blocking `read()` and `write()` calls, every single I/O pays a 
 
 ![Linux io_uring Shared Submission Queue and Completion Queue Flow](iouring-sq-cq.svg)
 
-My very first file (`research/iouring/src/main.rs`) was 60 lines of plain Rust using the `io-uring` crate: read `hello.txt` through the SQ/CQ ring, then write the exact bytes out to `output.txt`:
+My very first prototype file was 60 lines of plain Rust using the `io-uring` crate: read `hello.txt` through the SQ/CQ ring, then write the exact bytes out to `output.txt`:
 
 ```rust
 use io_uring::{opcode, types, IoUring};
@@ -102,7 +102,7 @@ fn main() -> std::io::Result<()> {
 }
 ```
 
-Right after that, I wrote a `criterion` benchmark (`benches/io_benchmark.rs`) comparing synchronous `FileExt::read_at` against batched `io_uring` (`BATCH_SIZE = 128`) doing 4 KiB random reads with `O_DIRECT` on a 100 MiB file.
+Right after that, I wrote a `criterion` benchmark comparing synchronous `FileExt::read_at` against batched `io_uring` (`BATCH_SIZE = 128`) doing 4 KiB random reads with `O_DIRECT` on a 100 MiB file.
 
 Two lessons stood out immediately:
 1. **`unsafe` starts on line one.** The moment you pass `buf.as_mut_ptr()` into an SQE, Rust's borrow checker no longer knows the kernel is holding that address. If your code drops or moves `buf` before the matching CQE comes back, the NVMe controller will happily DMA bytes over freed memory.
@@ -110,7 +110,7 @@ Two lessons stood out immediately:
 
 ## 3. Four Real Walls I Hit in the First Four Hours
 
-Moving from that tiny experiment into the real `storage` crate (`BlockDevice`, `MockDevice`, `NvmeDevice`) immediately produced four classic systems-programming traps (all recorded verbatim in my Day-1 notes `02_block_engine_design.md`):
+Moving from that tiny experiment into the real `storage` crate (`BlockDevice`, `MockDevice`, `NvmeDevice`) immediately produced four classic systems-programming traps:
 
 ### Wall 1: `EINVAL` the Second `O_DIRECT` Turns On
 Buffered I/O through the Linux page cache hides disk latency until dirty-page writeback suddenly stalls everything by 50+ ms. To bypass the page cache, you open the file or raw device with `libc::O_DIRECT`.
