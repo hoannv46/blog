@@ -1,67 +1,65 @@
 +++
-title = "Đúng 1 năm sau commit đầu tiên: Mang RustStor và RustStorFS lên sân khấu CNCF Ho Chi Minh"
+title = "Đúng 1 năm sau commit đầu tiên: Một buổi sáng ở CNCF Ho Chi Minh và những bài học đọng lại"
 date = 2026-12-13
-description = "Ngày 12/12/2025 tôi đẩy commit đầu tiên của RustStor. Tròn đúng 365 ngày sau, ngày 12/12/2026, tôi đứng chia sẻ hành trình RustStor và RustStorFS tại Cloud Native Vietnam Meetup ở TP.HCM."
+description = "Ngày 12/12/2025 tôi đẩy commit đầu tiên trong căn phòng quen thuộc. Đúng 365 ngày sau, sáng 12/12/2026, tôi đứng trước cộng đồng tại CNCF Ho Chi Minh. Bài viết này không nói nhiều về thông số, mà ghi lại cảm xúc và những bài học thật nhất sau năm đầu tiên."
 
 [taxonomies]
-tags = ["rust", "storage", "cncf", "kubernetes", "ruststor", "ruststorfs"]
+tags = ["reflection", "lessons-learned", "cncf", "storage", "rust"]
 
 [extra]
 toc = true
 social_media_card = "cncf-hcm-meetup-4.jpg"
 +++
 
-Hôm qua, ngày 12/12/2026, tôi có buổi chia sẻ Keynote 03 tại **CNCF Cloud Native Ho Chi Minh Meetup #4** (đồng tổ chức cùng **OpenInfra User Group Vietnam** tại LUMI HUB / Cloud Thinker) với chủ đề *"RustStor: Next-Generation High-Performance Storage Architecture"*.
+Sáng hôm qua, ngày 12/12/2026, tôi bước lên chia sẻ ở **CNCF Cloud Native Ho Chi Minh Meetup #4** (đồng tổ chức cùng **OpenInfra User Group Vietnam** tại LUMI HUB / Cloud Thinker).
 
-Điều khiến tôi thật sự khựng lại ngay trước giờ lên sân khấu là mốc thời gian. Lúc xem lại lịch sử git đầu tuần, commit đầu tiên của [RustStor](https://ruststor.com) ghi đúng ngày **12/12/2025**. Tròn 365 ngày, không lệch một ngày nào.
+Thật ra đến tận đầu tuần, lúc ngồi soạn lại slide và mở lịch sử git ra xem cho chắc ngày tháng, tôi mới khựng lại mất vài giây. Dòng commit đầu tiên của RustStor ghi đúng ngày **12/12/2025**. Không sớm hơn một ngày, cũng không muộn hơn một ngày. Tròn đúng 365 ngày kể từ buổi tối tôi gõ những dòng code thử nghiệm đầu tiên cho đến lúc cầm micro đứng trước anh em làm hạ tầng ở TP.HCM.
 
-Đúng một năm trước ngày hôm qua, toàn bộ dự án của tôi mới chỉ là 60 dòng Rust thử nghiệm `io_uring` đọc file `hello.txt` vào một buffer chưa căn chỉnh và lập tức dính lỗi `EINVAL` khi bật `O_DIRECT`. Mười hai tháng sau, tôi đứng chia sẻ với cộng đồng kỹ sư hệ thống và Cloud Native về Dual-Plane 100GbE RoCEv2, định dạng đĩa thô raw NVMe, sự cố bão bầu chọn OpenRaft, kiểm thử split-brain bằng Linux `netns`, và cả một hệ thống tệp phân tán thứ hai được thiết kế theo hướng gần như ngược lại.
+Tôi không phải người hay tin vào sự trùng hợp, nhưng khoảnh khắc nhìn thấy hai mốc ngày đó đặt cạnh nhau, cảm giác trong lòng rất lạ. Vừa hồi hộp, vừa nhẹ nhõm, vừa thấy cả một năm dài vừa qua như tua chậm lại trước mắt.
 
-![Chương trình CNCF Cloud Native Ho Chi Minh Meetup #4, Keynote 03: RustStor](cncf-hcm-meetup-4.jpg)
+![Chương trình CNCF Cloud Native Ho Chi Minh Meetup #4 ngày 12/12/2026](cncf-hcm-meetup-4.jpg)
 
-![Tròn 1 năm RustStor: Từ commit đầu tiên 12/12/2025 đến sân khấu CNCF Ho Chi Minh 12/12/2026](one-year-timeline.svg)
+## Một năm làm việc trong im lặng
 
-## Những điểm chính tôi chia sẻ tại Cloud Native Vietnam
+Phần lớn thời gian của 365 ngày vừa qua trôi qua rất lặng lẽ. Không có một nhóm đông người họp hành mỗi sáng, không có lộ trình truyền thông, chỉ có tôi, mấy chiếc máy chủ ồn ào, hàng đống log chạy kín màn hình và rất nhiều câu hỏi tự đặt ra rồi tự trả lời.
 
-Thay vì làm một bài giới thiệu sản phẩm bóng bẩy, tôi dành toàn bộ 18 slide cho những nút thắt kỹ thuật và các cú va thực tế trong suốt 1 năm qua:
+Có những ngày rất vui, khi một ý tưởng tưởng như điên rồ cuối cùng cũng chạy trơn tru từ đầu đến cuối. Nhưng nói thật, số ngày hoài nghi bản thân còn nhiều hơn thế. Đã không ít lần ngồi trước màn hình lúc nửa đêm, nhìn một lỗi treo hệ thống tìm ba ngày không ra nguyên nhân, tôi tự hỏi mình đang làm cái quái gì vậy. Người ta có cả đội ngũ hàng chục kỹ sư làm hàng chục năm, còn mình ngồi đây một mình xoay xở từng dòng code, liệu có đang lãng phí thời gian vào một thứ chẳng đi đến đâu không.
 
-### 1. Phần cứng NVMe Gen5 và 100GbE không hề chậm; phần mềm mới là cổ chai
-Ổ PCIe Gen5 NVMe chỉ mất 10-20 micro giây và một chặng 100GbE RoCEv2 tốn dưới 10 micro giây. Vậy mà các hệ thống software-defined storage truyền thống vẫn thường xuyên ăn 100% CPU khi ổ NVMe mới chạy dưới 30% công suất và đuôi độ trễ P99 vọt lên 10-20 mili giây. Phần lớn ngân sách độ trễ biến mất vào context switch của thread pool, tranh chấp lock, khuếch đại ghi từ filesystem + LSM compaction và GC pause.
+Cảm giác cô đơn khi làm kỹ thuật sâu một mình là thứ rất thật. Khi gặp bug khó, không có ai ngồi cạnh để cùng nhìn màn hình hay chỉ ra một giả định sai hiển nhiên. Khi vượt qua được một cột mốc quan trọng, cũng chẳng có ai để quay sang đập tay. Mọi thứ cứ nối tiếp nhau trong im lặng như vậy suốt gần trọn một năm.
 
-### 2. Những câu chuyện bug thực tế nhận được nhiều câu hỏi nhất
-Những slide kéo được nhiều thảo luận nhất trong phần Q&A và Networking lại không phải là các bảng số liệu đẹp, mà là những lỗi rất "xương":
+![Hành trình 365 ngày từ dòng commit đầu tiên 12/12/2025 đến sân khấu CNCF Ho Chi Minh 12/12/2026](one-year-timeline.svg)
 
-- **Vì sao nhúng OpenRaft thay vì chạy `etcd` ngoài, và sự cố bão bầu chọn:** Chạy gọn trong một file thực thi Rust giúp bỏ được một cụm Go/bbolt riêng phải bảo trì và defrag. Nhưng thời gian đầu, việc để Prometheus scrape và bộ cân bằng PG chạy chung Tokio runtime với OpenRaft đã làm nghẽn event loop vượt mốc 500ms và gây ra bão bầu chọn (election storm). Tách toàn bộ quản trị và telemetry ra tiến trình MGR nằm ngoài quorum mới dứt điểm được lỗi này.
-- **Vì sao bật 100GbE RDMA ban đầu lại làm tốc độ ghi chậm gấp 7 lần QUIC:** Thời gian `wal_flush` xuống NVMe cục bộ chỉ tốn 28 micro giây, nhưng độ trễ ghi 4 KiB `RF=3` vọt lên `1.142 us` P50. Trace từng chặng mới bắt sống một dòng `tokio::time::sleep(100us)` bên trong vòng lặp poll RDMA đụng trúng timer wheel ~1ms của Tokio, làm worker ngủ mất `1.056 us` trên mỗi I/O. Thay nó bằng hàng đợi CQ 3 tầng dùng `ibv_comp_channel` + `AsyncFd` mới kéo độ trễ đọc `Q1T1` về mức `25 us` P50.
-- **Vì sao `SIGSTOP` không thay được chia cắt mạng thật:** Unit test hay tạm dừng tiến trình không bao giờ bắt hết lỗi split-brain. Chỉ khi cô lập mạng thật bằng Linux `netns` (20/20 lượt chạy, 0% rò rỉ dữ liệu ghi bẩn), kết hợp Deterministic Simulation Testing và soak test chaos 72 giờ (hơn 2.355 chu kỳ), những lỗi biên cực tinh vi mới chịu lộ mặt.
+## Cảm giác khi bước ra khỏi màn hình terminal
 
-### 3. Vì sao Block và File/AI cần hai kiến trúc đối lập (`RustStor` vs. `RustStorFS`)
-Rất nhiều anh em hỏi tại sao không dựng luôn một lớp POSIX lên trên RustStor. Thực tế, workload block OLTP và workload file/AI kéo thiết kế về hai hướng ngược nhau:
+Trước giờ lên sân khấu sáng hôm qua, tôi lo nhiều hơn là tự tin. Lo nhất không phải là nói vấp hay quên slide, mà là sợ câu chuyện của mình quá hẹp, quá khô khan, hoặc người nghe sẽ thấy đây chỉ là một bài kể lể về dự án cá nhân.
 
-- **[RustStor](https://ruststor.com) (`v1.2.149`):** Tối ưu cho database, OpenStack Cinder, native QEMU/KVM và Kubernetes CSI `RWO`. Định tuyến Zero-Metadata CRUSH/PG, đĩa thô raw NVMe (`RSDISK01`, không ext4/XFS), parallel quorum + two-phase WAL.
-- **[RustStorFS](https://ruststorfs.com) (`v1.3.0`):** Tối ưu cho dữ liệu huấn luyện AI/ML, Kubernetes CSI `RWX` và OpenStack Manila. Định tuyến Zero-PG do Master điều phối (cắm thêm ổ NVMe chỉ đón chunk mới, 0% bão rebalance), 64-shard lock-free in-memory MDS cho hàng triệu file nhỏ, ParallelRaft bỏ nghẽn tuần tự của Raft cổ điển, và hợp nhất một namespace duy nhất cho S3, POSIX (`fuse-uring`), Micro-pNFS và PyTorch `PyO3` không cần nhân đôi dữ liệu.
+Nhưng điều làm tôi bất ngờ và vui nhất trong cả buổi sáng lại nằm ở cách mọi người phản ứng. Khi tôi lướt nhanh qua các phần tổng quan, khán phòng khá yên ắng. Chỉ đến lúc tôi bắt đầu kể thật về những cú vấp: lúc hệ thống tự đánh nhau vì bầu chọn liên tục, lúc nâng cấp phần cứng xịn lên mà chạy còn chậm hơn trước vì một dòng code chờ vô tình, hay lúc phải thừa nhận thiết kế cũ không gánh nổi bài toán mới và buộc phải tách hướng đi, lúc đó ánh mắt bên dưới mới thật sự sáng lên.
 
-### 4. Minh bạch mô hình Open-Core
-Trên sân khấu tôi cũng nói rất thẳng về mô hình phát triển: phần lõi storage engine là thương mại (để đầu tư dài hạn cho NVMe/RDMA/SPDK/DPU và kiểm định bare-metal), còn toàn bộ lớp tích hợp chạm vào hạ tầng của người vận hành (driver OpenStack Cinder và Manila, tích hợp native QEMU/Libvirt, public C-ABI header, FIO async engine, Kubernetes CSI Helm charts và stack Prometheus/Grafana) đều mở mã nguồn (Apache-2.0 / GPL-2.0) để kỹ sư có thể tự audit 100%.
+Đến phần hỏi đáp và giờ giải lao, nhiều anh em ở lại nói chuyện lâu hơn dự kiến. Có người hỏi rất thẳng về những điểm yếu, có người chia sẻ nỗi đau họ đang gặp mỗi ngày khi vận hành hạ tầng, có người hoài nghi và chất vấn ngược lại lựa chọn của tôi. Lạ là thay vì thấy áp lực, tôi lại thấy nhẹ người. Sau cả một năm chỉ nói chuyện với compiler và terminal, được nghe những câu hỏi sắc và thẳng thắn từ những người làm nghề thật sự mang lại một nguồn năng lượng rất khác.
 
-## Ba bài học đọng lại sau 365 ngày
+## Năm bài học tôi mang về sau 365 ngày
 
-Nếu phải nén cả một năm làm storage vào đúng 3 nguyên tắc ước gì tôi đã dán lên tường từ ngày đầu tiên:
+Nếu bỏ hết tên công nghệ, kiến trúc hay thông số sang một bên, đây là 5 điều lớn nhất mà một năm vừa qua dạy cho tôi.
 
-1. **Trace tới từng micro giây trước khi tối ưu.** Cảm tính luôn đánh lừa bạn. Chỉ một dòng `sleep(100us)` vô tình cũng đủ xóa sổ toàn bộ sức mạnh của hạ tầng 100GbE RDMA.
-2. **Kiểm thử lỗi thật ở tầng kernel càng sớm càng tốt.** Cô lập mạng `ip netns`, giật `kill -9`, ghi đứt WAL và soak test nhiều ngày luôn tìm ra những lỗi mà unit test đẹp đẽ bỏ sót.
-3. **Để workload dẫn dắt kiến trúc.** Cố ép bài toán độ trễ block và bài toán hàng tỷ file nhỏ vào chung một khuôn mẫu chỉ khiến cả hai đều phải đánh đổi.
+### 1. Khiêm tốn trước thực tế, đừng tin vào cảm tính của mình
+Càng làm lâu, tôi càng dễ rơi vào bẫy chủ quan: nghĩ rằng mình hiểu rõ máy tính sẽ chạy thế nào nên đoán nguyên nhân thay vì đo. Năm vừa rồi tôi bị thực tế vả cho vài lần nhớ đời. Có những lúc tưởng nút thắt nằm ở chỗ cực kỳ phức tạp, cuối cùng mở trace ra mới thấy lỗi đến từ một dòng code rất ngớ ngẩn mà chính mình viết ra và bỏ qua. Bài học rút ra rất đơn giản: trong kỹ thuật, trực giác chỉ dùng để đặt giả thuyết, không bao giờ dùng để kết luận.
 
-## Kế hoạch cho năm thứ 2
+### 2. Sự hoài nghi của người khác là món quà, miễn là mình đủ bình tĩnh để nghe
+Gần đây khi bắt đầu chia sẻ những gì mình làm ra cộng đồng, cả trên mạng lẫn trực tiếp hôm qua, tôi nhận được đủ mọi phản hồi. Có lời động viên, nhưng cũng có những góp ý rất gắt, thậm chí có người từ chối thẳng vì không tin tưởng dự án do một người làm. Lúc mới đọc hoặc mới nghe, phản xạ tự nhiên của cái tôi là muốn giải thích, muốn chứng minh mình đúng. Nhưng khi ngồi xuống đọc kỹ lại từng ý một, gần như lần nào những lời chê thẳng thắn nhất cũng chỉ đúng vào lỗ hổng lớn nhất mà tôi đang tự bỏ qua. Đi một mình giúp bạn đi nhanh, nhưng chỉ khi dám đưa việc mình làm ra trước sự soi xét của người khác, bạn mới nhìn thấy điểm mù của chính mình.
 
-Đứng trên sân khấu hôm qua mang lại cảm giác khép lại Chương 1 hơn là cán đích. Trước mắt vẫn còn rất nhiều việc phải làm thật kỹ:
+### 3. Đừng tự lừa mình bằng những bài kiểm tra "dễ tính"
+Có những giai đoạn tôi rất hài lòng khi thấy toàn bộ test xanh rì. Cho đến khi thử giật nguồn đột ngột, cắt mạng thật, hoặc cho chạy liên tục nhiều ngày liền, mọi thứ mới vỡ tung ra. Cảm giác nhìn đứa con tinh thần của mình sụp đổ trong môi trường giả lập sự cố không dễ chịu chút nào, nhưng nó đỡ đau hơn gấp trăm lần so với việc để lỗi đó nằm im trong đầu và tự ru ngủ mình rằng hệ thống đã ổn. Tôi học được cách thấy mừng mỗi khi tái hiện được một lỗi khó, vì lỗi tìm thấy hôm nay là một đêm mất ngủ bớt đi sau này.
 
-- **Ra mắt bản miễn phí cho homelab của RustStor** để anh em kỹ sư có thể tự cài, tự rút cáp mạng và kiểm chứng độ bền dữ liệu trên phần cứng của mình thay vì chỉ xem slide.
-- **Chạy lại bộ benchmark đồng nhất trên đúng một build cố định**, công bố rõ tỷ lệ nén dữ liệu và tách riêng node bắn tải ngoài (tiếp thu thẳng những góp ý kỹ thuật rất sắc từ cộng đồng storage quốc tế).
-- **Viết tiếp chuỗi bài [Xây dựng Distributed Block Storage bằng Rust từ con số 0](@/blog/building-ruststor-from-scratch/_index.vi.md)** ngay trên blog này, đi chậm từ Phần 5 (QUIC, `rkyv` và parallel replication) cho đến RDMA và kiểm thử split-brain.
+### 4. Dám thừa nhận sai hướng sớm hơn là cố đấm ăn xôi
+Nửa đầu năm, tôi từng có tâm lý tiếc công: đã viết hàng nghìn dòng code theo một hướng rồi thì cố vá thêm để nó làm luôn việc khác. Kết quả là càng vá càng nặng nề, mỗi lần sửa chỗ này lại hỏng chỗ kia. Chỉ đến khi chấp nhận bỏ bớt cái tôi, thừa nhận hai bài toán khác nhau không thể nhồi chung vào một khuôn mẫu, mọi thứ mới thoáng trở lại. Công sức viết ra đoạn code bỏ đi đó không hề uổng phí; nó là học phí bắt buộc để tôi hiểu vì sao cách cũ không ổn.
 
-Cảm ơn ban tổ chức **CNCF Cloud Native Ho Chi Minh**, **OpenInfra User Group Vietnam**, nhà tài trợ địa điểm **Cloud Thinker** đã tạo sân chơi rất chất lượng, và cảm ơn tất cả anh em đã ở lại trao đổi rất sâu trong phần Q&A và Networking về storage, Kubernetes CSI và OpenStack.
+### 5. Không cần chờ hoàn hảo mới dám chia sẻ
+Nếu tôi đợi đến ngày mọi thứ hoàn chỉnh, không còn lỗi vặt, tài liệu đầy đủ từ A đến Z mới dám nhận lời lên sân khấu hay viết blog, chắc chắn hôm qua tôi vẫn đang ngồi ở nhà. Chia sẻ khi mình vẫn còn đang làm, vẫn còn nhiều thứ dang dở và dám nói thẳng phần nào chưa tốt lại hóa ra là cách học nhanh nhất. Người nghe không tìm một người biết tuốt; họ trân trọng một người dám kể thật những gì mình đã đi qua.
 
-Tài liệu kiến trúc công khai, báo cáo benchmark và các repo tích hợp mã nguồn mở:
-- **RustStor:** [ruststor.com](https://ruststor.com) · [github.com/ruststor](https://github.com/ruststor)
-- **RustStorFS:** [ruststorfs.com](https://ruststorfs.com) · [github.com/ruststorfs](https://github.com/ruststorfs)
+## Khép lại năm thứ nhất
+
+Bước xuống khỏi sân khấu trưa hôm qua, cảm giác lớn nhất trong tôi không phải là tự hào vì đã hoàn thành một điều gì đó to tát, mà giống như vừa khép lại chương mở đầu của một cuốn sách rất dài.
+
+Năm thứ nhất là năm tôi tự chứng minh với bản thân rằng mình đủ lì để đi qua những đoạn khó nhất mà không bỏ cuộc giữa chừng. Năm thứ hai sẽ là một bài toán khác hẳn: bớt nói về ý tưởng trên slide, làm cho mọi thứ dễ tiếp cận hơn để người khác có thể tự tay thử nghiệm, tiếp tục sửa những thiếu sót mà cộng đồng đã chỉ ra, và kiên nhẫn ghi chép lại hành trình này thật chậm, thật trung thực trong [chuỗi bài viết trên blog](@/blog/building-ruststor-from-scratch/_index.vi.md).
+
+Cảm ơn ban tổ chức **CNCF Cloud Native Ho Chi Minh**, **OpenInfra User Group Vietnam** và **Cloud Thinker** đã cho tôi một cột mốc kỷ niệm 1 năm thật khó quên. Và cảm ơn tất cả anh em đã ngồi lắng nghe, đặt câu hỏi và ở lại trò chuyện cùng tôi sáng hôm qua. Hẹn gặp lại ở những chặng đường tiếp theo.

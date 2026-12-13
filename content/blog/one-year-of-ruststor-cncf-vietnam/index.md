@@ -1,67 +1,65 @@
 +++
-title = "Exactly One Year After Commit #1: Taking RustStor and RustStorFS to the CNCF Ho Chi Minh Stage"
+title = "365 Days After Commit #1: A Morning at CNCF Ho Chi Minh and What Stayed With Me"
 date = 2026-12-13
-description = "On December 12, 2025 I pushed the first commit of RustStor. Exactly 365 days later, on December 12, 2026, I presented RustStor and RustStorFS at Cloud Native Vietnam Meetup in Ho Chi Minh City."
+description = "On December 12, 2025 I pushed my first commit alone at my desk. Exactly 365 days later, on December 12, 2026, I stepped on stage at CNCF Ho Chi Minh. Less about specs and benchmarks, more about the feelings and honest lessons from year one."
 
 [taxonomies]
-tags = ["rust", "storage", "cncf", "kubernetes", "ruststor", "ruststorfs"]
+tags = ["reflection", "lessons-learned", "cncf", "storage", "rust"]
 
 [extra]
 toc = true
 social_media_card = "cncf-hcm-meetup-4.jpg"
 +++
 
-Yesterday, December 12, 2026, I walked on stage at **CNCF Cloud Native Ho Chi Minh Meetup #4** (co-organized with **OpenInfra User Group Vietnam** and hosted at LUMI HUB / Cloud Thinker) to deliver Keynote 03: *"RustStor: Next-Generation High-Performance Storage Architecture"*.
+Yesterday morning, December 12, 2026, I walked on stage at **CNCF Cloud Native Ho Chi Minh Meetup #4** (co-organized with **OpenInfra User Group Vietnam** and hosted at LUMI HUB / Cloud Thinker).
 
-What only really hit me right before the talk was the date. When I checked my git history earlier in the week, the very first commit of [RustStor](https://ruststor.com) was stamped **December 12, 2025**. Exactly 365 days earlier, down to the day.
+It did not actually hit me until earlier in the week, when I opened my git log to double-check a few dates while finishing my slides. The very first commit of RustStor was stamped **December 12, 2025**. Not a day earlier, not a day later. Exactly 365 days from the quiet night I wrote my first broken prototype to the morning I stood in front of local infrastructure engineers holding a microphone.
 
-A year ago yesterday, my entire storage project was a 60-line `io_uring` prototype reading `hello.txt` into an unaligned buffer and immediately failing with `EINVAL` the moment I turned on `O_DIRECT`. Twelve months later, I was walking systems and cloud-native engineers through dual-plane 100GbE RoCEv2, raw NVMe layouts, OpenRaft election storms, Linux `netns` split-brain chaos runs, and a second distributed filesystem built around the exact opposite architecture.
+I am not someone who reads much into coincidences, yet seeing those two dates side by side made me pause for a long moment. Nervousness, quiet relief, and a strange feeling of watching an entire year replay in slow motion all hit at once.
 
-![CNCF Cloud Native Ho Chi Minh Meetup #4 Agenda, Keynote 03: RustStor](cncf-hcm-meetup-4.jpg)
+![CNCF Cloud Native Ho Chi Minh Meetup #4 Agenda on December 12, 2026](cncf-hcm-meetup-4.jpg)
 
-![One Year of RustStor: From First Commit on Dec 12, 2025 to CNCF Ho Chi Minh on Dec 12, 2026](one-year-timeline.svg)
+## A Year Spent Mostly in Silence
 
-## What I Shared at Cloud Native Vietnam
+Most of those 365 days were very quiet. There was no team stand-up every morning, no launch calendar, no audience waiting. Just me, noisy servers, terminals full of logs, and an endless loop of asking questions and trying to answer them myself.
 
-Instead of giving a glossy product pitch, I structured the 18-slide deck around the actual engineering bottlenecks and failures from the past year:
+There were genuinely great days, when a stubborn idea finally clicked end to end. If I am honest, though, the days filled with self-doubt outnumbered them. More than once, sitting at my desk past midnight staring at a hang I had chased for three days with no clue in sight, I caught myself asking what on earth I was doing. Established projects have dozens of engineers and a decade of battle scars. Sitting there alone rewriting things line by line, it was easy to wonder if I was just wasting a year on something that would go nowhere.
 
-### 1. Modern NVMe and 100GbE Are Not Slow; Software Is
-PCIe Gen5 NVMe media takes 10-20 microseconds and a 100GbE RoCEv2 hop takes under 10 microseconds. Yet traditional software-defined storage stacks routinely peg CPU cores at 100% while NVMe drives sit below 30% utilization and P99 latency shoots past 10-20 ms. Most of the latency budget disappears into thread-pool context switches, lock contention, filesystem + LSM compaction write amplification, and GC pauses.
+Building low-level systems alone comes with a very real kind of isolation. When a nasty bug shows up, there is nobody next to you to look at the screen and point out the obvious bad assumption. When you finally clear a hard milestone, there is nobody to turn around and celebrate with. Month after month simply passed in that quiet rhythm.
 
-### 2. Real War Stories That Got the Most Questions
-The slides that sparked the best conversations in Q&A and networking were not the happy-path numbers. They were the ugly bugs:
+![365-day journey from the first commit on Dec 12, 2025 to the CNCF Ho Chi Minh stage on Dec 12, 2026](one-year-timeline.svg)
 
-- **Why I embedded OpenRaft instead of operating external `etcd`, and the election storm it caused:** Running a single Rust binary eliminated a second distributed Go/bbolt cluster to defrag and monitor. Early on, though, running Prometheus scrapes and PG balancing on the same Tokio runtime as OpenRaft stalled the event loop past the 500ms election timeout and triggered election storms. Moving all management and telemetry into a decoupled out-of-quorum MGR process killed that failure mode permanently.
-- **Why turning on 100GbE RDMA initially made writes 7x slower than QUIC:** Local NVMe `wal_flush` took 28 microseconds, yet 4 KiB replicated writes jumped to `1,142 us` P50. Tracing caught a single `tokio::time::sleep(100us)` backoff inside the RDMA poller landing on Tokio's ~1ms timer wheel and parking workers for `1,056 us` on every I/O. Replacing that with a 3-tier event-driven `ibv_comp_channel` + `AsyncFd` completion queue brought 4 KiB `Q1T1` reads down to `25 us` P50.
-- **Why `SIGSTOP` is not a real network partition:** Unit tests and process pauses never caught real quorum-fencing bugs. Running real Linux `netns` split-brain partitions (20/20 runs, 0% dirty write leaks), deterministic simulation tests, and 72-hour chaos soak loops (2,355+ cycles) exposed subtle edge cases that looked impossible on paper.
+## Stepping Out From Behind the Terminal
 
-### 3. Why Block and File/AI Forced Opposite Designs (`RustStor` vs. `RustStorFS`)
-A question I got several times at the meetup was why I did not simply put a POSIX layer on top of RustStor. In practice, block OLTP workloads and AI/shared-file workloads fight each other:
+Right before my slot yesterday morning, I felt far more anxious than confident. I was not worried about stumbling over a sentence or forgetting a slide. I was worried my story was too narrow, too dry, or that the room would see it as just another personal pet project showcase.
 
-- **[RustStor](https://ruststor.com) (`v1.2.149`):** Built for databases, OpenStack Cinder, native QEMU/KVM, and Kubernetes CSI `RWO`. Zero-metadata CRUSH/PG placement, raw NVMe layout (`RSDISK01`, zero ext4/XFS), inline parallel quorum + two-phase WAL.
-- **[RustStorFS](https://ruststorfs.com) (`v1.3.0`):** Built for AI/ML training data, Kubernetes CSI `RWX`, and OpenStack Manila. Zero-PG master-directed placement (adding new NVMe drives absorbs fresh chunks with zero rebalance storm), a 64-shard lock-free in-memory MDS for millions of small files, ParallelRaft to remove sequential log head-of-line blocking, and a single namespace serving S3, POSIX (`fuse-uring`), Micro-pNFS, and GIL-free PyTorch `PyO3` without duplicating data.
+What surprised and stayed with me the most was how people actually reacted. While I moved through the high-level framing, the room was polite and quiet. The moment I started talking openly about what went wrong, how the cluster fought itself in endless elections, how upgrading to faster hardware initially made things slower because of one careless line of wait logic, and how I had to admit my original mental model could not carry a different workload cleanly, people leaned forward.
 
-### 4. Being Straightforward About Open-Core
-I also kept the licensing model explicit on stage: the core storage engines are commercial (to fund long-term NVMe/RDMA/SPDK/DPU R&D and bare-metal qualification), while the entire layer that touches operator infrastructure (OpenStack Cinder and Manila drivers, native QEMU/Libvirt integration, public C-ABI header, FIO async engine, Kubernetes CSI Helm charts, and Prometheus/Grafana stack) is open-source under Apache-2.0 / GPL-2.0 so teams can audit 100% of their host integration.
+During Q&A and the break afterward, engineers stayed around much longer than I expected. Some asked blunt questions about weak spots, some shared the daily operational headaches they live with, and some pushed back hard on my design choices. Oddly enough, instead of feeling defensive, I felt lighter. After a full year of arguing only with a compiler and a test harness, hearing sharp, honest pushback from practicing engineers gave me a completely different kind of energy.
 
-## Three Lessons After 365 Days
+## Five Lessons From 365 Days
 
-If I had to compress an entire year of storage engineering into three rules I wish I had pinned to my wall on day one:
+Setting aside the technical details and architecture diagrams, here are the five things this past year actually taught me.
 
-1. **Trace down to the microsecond before optimizing.** Intuition lies. One innocent `sleep(100us)` can erase the entire benefit of a 100GbE RDMA fabric.
-2. **Test ugly kernel-level failures early.** Real `ip netns` partitions, sudden `kill -9`, torn WAL writes, and multi-day chaos soaks always catch bugs that clean unit tests miss.
-3. **Let the workload dictate the architecture.** Trying to force block latency and billion-small-file shared storage into one rigid pattern compromises both.
+### 1. Stay humble in front of reality; intuition lies
+The longer you work on systems, the easier it becomes to guess instead of measure. Reality humbled me more than a few times this year. Whenever I was convinced a bottleneck lived in some deep, exotic layer, opening a proper trace almost always pointed back to a tiny, mundane mistake I had written myself and overlooked. Intuition is great for forming a hypothesis, and terrible for drawing a conclusion.
 
-## What Comes Next in Year 2
+### 2. Skepticism is a gift if you stay calm enough to listen
+As I started sharing my work publicly recently, both online and in person yesterday, I heard everything from encouragement to very blunt criticism, including people saying flat out that they would not touch a solo-built project. The first instinct of the ego is always to explain yourself and prove you are right. Once I stepped back and reread the toughest feedback, though, almost every single harsh comment pointed straight at a real gap I had normalized. Working alone gives you focus, but putting your work in front of skeptical peers is the only way to see your own blind spots.
 
-Standing on that stage yesterday felt like closing Chapter 1, not crossing a finish line. There is still plenty of honest engineering work ahead:
+### 3. Stop comforting yourself with polite tests
+There were stretches where I felt great looking at a wall of green unit tests. Then I pulled power, cut real network links, or left chaos loops running for days, and things fell apart fast. Watching something you spent months building break under ugly conditions stings, yet it hurts far less than convincing yourself everything is solid when it is not. Over time, I learned to feel genuinely glad whenever a nasty failure reproduced, because a bug caught today is one less sleepless night down the road.
 
-- **Releasing a free homelab edition of RustStor** so engineers can actually spin it up, pull cables, and test durability on their own hardware instead of reading slides.
-- **Running clean, single-build benchmark sweeps** with explicit data compressibility ratios and dedicated external load-gen nodes (directly addressing sharp technical feedback I got from storage engineers online).
-- **Continuing the [Building a Distributed Block Store in Rust from Scratch](@/blog/building-ruststor-from-scratch/_index.md) series** right here on this blog, walking slowly from Part 5 (QUIC, `rkyv`, and parallel replication) all the way through RDMA and split-brain testing.
+### 4. Admit a wrong turn early instead of patching around pride
+In the first half of the year, I fell straight into sunk-cost thinking: once I had written thousands of lines in one direction, I tried to bolt on workarounds so it could stretch into a different problem. Every patch made the codebase heavier and more fragile. Things only got clearer when I dropped the pride and accepted that two opposing problems should not be forced into one shape. None of that discarded code was wasted; it was the tuition required to understand why the first attempt did not fit.
 
-A huge thank you to the **CNCF Cloud Native Ho Chi Minh** and **OpenInfra User Group Vietnam** organizers, **Cloud Thinker** for hosting the venue, and everyone who stayed through Q&A and networking with sharp questions on storage, Kubernetes CSI, and OpenStack.
+### 5. Do not wait for perfection before showing up
+If I had waited until everything was polished, bug-free, and documented from end to end before agreeing to speak or write, I would still be sitting at home yesterday. Sharing while the work is still messy, still unfinished, and being upfront about what is missing turned out to be the fastest way to learn. People in the room are not looking for someone who has all the answers; they respect someone willing to tell the truth about the road they walked.
 
-Public architecture docs, benchmark reports, and open-source integration repos:
-- **RustStor:** [ruststor.com](https://ruststor.com) · [github.com/ruststor](https://github.com/ruststor)
-- **RustStorFS:** [ruststorfs.com](https://ruststorfs.com) · [github.com/ruststorfs](https://github.com/ruststorfs)
+## Closing Year One
+
+Walking off stage yesterday afternoon did not feel like crossing a finish line or proving something grand. It felt much more like closing Chapter 1 of a very long book.
+
+Year one was mostly about proving to myself that I was stubborn enough to stay through the hard parts without quietly giving up. Year two will be a very different challenge: talking less on slides, making the work easier for other engineers to actually try on their own machines, fixing the real gaps people pointed out, and continuing to document the journey slowly and honestly in [my ongoing series on this blog](@/blog/building-ruststor-from-scratch/_index.md).
+
+Thank you to the **CNCF Cloud Native Ho Chi Minh**, **OpenInfra User Group Vietnam**, and **Cloud Thinker** teams for giving me an unforgettable one-year milestone, and to everyone who listened, challenged me, and stayed to talk yesterday morning. See you further down the road.
