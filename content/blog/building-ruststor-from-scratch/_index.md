@@ -25,7 +25,7 @@ Full disclosure: the production core of RustStor is proprietary (while the OpenS
 4. **[Part 4: Local metadata and space allocation: `redb` + `rkyv`, designing a persistent `BitmapAllocator`, and assembling `LocalObjectStore`.](@/blog/building-ruststor-from-scratch/part-04-metadata-allocator-local-store/index.md)**
 
 #### Act 2: Going Distributed
-5. **Part 5** *(upcoming)*: Network and replication: QUIC (`quinn`), zero-copy `rkyv`, WAL-first parallel replication, and my first real deadlocks.
+5. **[Part 5: QUIC (`quinn`), the pivot to zero-copy `rkyv`, WAL-first parallel replication, and my first real deadlocks.](@/blog/building-ruststor-from-scratch/part-05-quic-rkyv-replication-deadlocks/index.md)**
 6. **Part 6** *(upcoming)*: Control Plane with embedded OpenRaft + `redb`, and the election storms that forced me to split MON from MGR.
 7. **Part 7** *(upcoming)*: Smart Client, deterministic CRUSH/HRW placement, Pools, `rsadmin`, and first end-to-end observability.
 

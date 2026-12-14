@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="WAL-first parallel quorum replication flow for RF=3 with min_size=2 and term/index safety checks">
+  <defs>
+    <linearGradient id="bg5b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+    <marker id="arrB1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrB2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrB3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316"/>
+    </marker>
+    <marker id="arrB4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="430" rx="14" fill="url(#bg5b)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">DATA PLANE REPLICATION · RF=3, QUORUM MIN_SIZE=2</text>
+  <text x="32" y="60" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">WAL-First Parallel Quorum Pipeline (Custom Primary-Secondary)</text>
+
+  <!-- Actor Headers -->
+  <rect x="34" y="80" width="130" height="36" rx="7" fill="#132036" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="99" y="103" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Client</text>
+
+  <rect x="234" y="80" width="164" height="36" rx="7" fill="#0f2f38" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="316" y="103" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Primary OSD</text>
+
+  <rect x="468" y="80" width="164" height="36" rx="7" fill="#132036" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="550" y="103" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Secondary A (Fast)</text>
+
+  <rect x="692" y="80" width="154" height="36" rx="7" fill="#1e2436" stroke="#64748b" stroke-width="1.2"/>
+  <text x="769" y="103" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Secondary B (Slow)</text>
+
+  <!-- Lifelines -->
+  <line x1="99" y1="116" x2="99" y2="334" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="316" y1="116" x2="316" y2="334" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="550" y1="116" x2="550" y2="334" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="769" y1="116" x2="769" y2="334" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Step 1: Client Write -->
+  <line x1="99" y1="142" x2="306" y2="142" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrB1)"/>
+  <text x="202" y="135" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5" text-anchor="middle">1. Put(obj_id, payload)</text>
+
+  <!-- Step 2: Primary Local WAL -->
+  <rect x="236" y="152" width="160" height="34" rx="5" fill="#134e4a" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="316" y="167" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">2. Append Local WAL</text>
+  <text x="316" y="180" fill="#99f6e4" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">fsync -&gt; acks = 1</text>
+
+  <!-- Step 3: Parallel Broadcast -->
+  <line x1="316" y1="200" x2="540" y2="200" stroke="#f97316" stroke-width="2" marker-end="url(#arrB3)"/>
+  <text x="430" y="193" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">3a. AppendEntries(prev_idx, term)</text>
+
+  <line x1="316" y1="216" x2="759" y2="216" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrB4)"/>
+  <text x="698" y="209" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">3b. Parallel broadcast</text>
+
+  <!-- Secondary A checks + WAL -->
+  <rect x="468" y="224" width="164" height="36" rx="5" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="550" y="240" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Check (idx, term)</text>
+  <text x="550" y="253" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">WAL append + fsync</text>
+
+  <!-- Step 4: Fast Ack -->
+  <line x1="546" y1="274" x2="326" y2="274" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrB2)"/>
+  <text x="434" y="267" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" text-anchor="middle">4. ApplyAck -&gt; acks = 2</text>
+
+  <!-- Step 5: Reply OK to Client -->
+  <rect x="234" y="282" width="164" height="24" rx="5" fill="#14532d" stroke="#22c55e" stroke-width="1"/>
+  <text x="316" y="298" fill="#bbf7d0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">Quorum Reached (2/3)</text>
+
+  <line x1="234" y1="294" x2="109" y2="294" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#arrB2)"/>
+  <text x="172" y="287" fill="#4ade80" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" text-anchor="middle">5. Reply OK</text>
+
+  <!-- Secondary B finishes later -->
+  <rect x="692" y="268" width="154" height="36" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="769" y="284" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Slower NVMe / NIC</text>
+  <text x="769" y="297" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">WAL append + fsync</text>
+
+  <line x1="764" y1="322" x2="326" y2="322" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrB4)"/>
+  <text x="550" y="315" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">6. Late ApplyAck (async, off critical client latency path)</text>
+
+  <!-- Bottom Safety Box -->
+  <rect x="28" y="346" width="824" height="68" rx="9" fill="#132036" stroke="#334155" stroke-width="1.2"/>
+  <text x="46" y="368" fill="#f97316" font-family="ui-monospace, monospace" font-size="11" font-weight="700">TWO SAFETY INVARIANTS ADDED IMMEDIATELY AFTER MVP</text>
+  <text x="46" y="387" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">1. Term + Index Matching: Verify BOTH prev_log_index AND prev_log_term to kill Phantom Logs from stale leaders.</text>
+  <text x="46" y="404" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">2. Idempotent Replay: Persist next_id in WAL Superblock and commit last_applied_index atomically inside redb.</text>
+</svg>
