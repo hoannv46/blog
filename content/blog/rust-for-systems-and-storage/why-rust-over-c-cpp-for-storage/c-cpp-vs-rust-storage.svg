@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Comparing C/C++ and Rust across four storage engineering pain points: concurrency, buffer lifetimes, state machines, and unsafe risk surface">
+  <defs>
+    <linearGradient id="bgR1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="410" rx="14" fill="url(#bgR1)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">RUST FOR SYSTEMS &amp; STORAGE · PRACTICAL COMPARISON</text>
+  <text x="32" y="60" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Where Rust Actually Moves the Needle Over C/C++ in Storage</text>
+
+  <!-- Column Headers -->
+  <rect x="28" y="78" width="194" height="32" rx="6" fill="#1e293b"/>
+  <text x="42" y="99" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STORAGE PAIN POINT</text>
+
+  <rect x="232" y="78" width="304" height="32" rx="6" fill="#26131a" stroke="#991b1b" stroke-width="1"/>
+  <text x="248" y="99" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">C / C++ REALITY</text>
+
+  <rect x="546" y="78" width="306" height="32" rx="6" fill="#0f2f38" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="562" y="99" fill="#5eead4" font-family="ui-monospace, monospace" font-size="11" font-weight="700">RUST COMPILE-TIME GUARD</text>
+
+  <!-- Row 1: Concurrency -->
+  <rect x="28" y="120" width="194" height="62" rx="7" fill="#132036" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="146" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">1. Multi-thread</text>
+  <text x="42" y="164" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Data Races</text>
+
+  <rect x="232" y="120" width="304" height="62" rx="7" fill="#181523" stroke="#475569" stroke-width="1"/>
+  <text x="246" y="144" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">std::mutex mu; State st;</text>
+  <text x="246" y="164" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Nothing stops code from touching st unlocked.</text>
+
+  <rect x="546" y="120" width="306" height="62" rx="7" fill="#0d242c" stroke="#1f5f63" stroke-width="1"/>
+  <text x="560" y="144" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10.5">Mutex&lt;State&gt; + Send / Sync</text>
+  <text x="560" y="164" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11">Data unreachable without lock; races fail build.</text>
+
+  <!-- Row 2: Buffer Lifetimes -->
+  <rect x="28" y="192" width="194" height="62" rx="7" fill="#132036" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="218" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">2. Zero-Copy</text>
+  <text x="42" y="236" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">I/O Buffers</text>
+
+  <rect x="232" y="192" width="304" height="62" rx="7" fill="#181523" stroke="#475569" stroke-width="1"/>
+  <text x="246" y="216" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">std::move() / std::span&lt;byte&gt;</text>
+  <text x="246" y="236" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Use-after-move and dangling spans still compile.</text>
+
+  <rect x="546" y="192" width="306" height="62" rx="7" fill="#0d242c" stroke="#1f5f63" stroke-width="1"/>
+  <text x="560" y="216" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10.5">Destructive move + &amp;'a [u8]</text>
+  <text x="560" y="236" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11">No GC pauses; moved/freed buffers rejected.</text>
+
+  <!-- Row 3: State Machines & Errors -->
+  <rect x="28" y="264" width="194" height="62" rx="7" fill="#132036" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="290" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">3. State Machines</text>
+  <text x="42" y="308" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">&amp; Disk Errors</text>
+
+  <rect x="232" y="264" width="304" height="62" rx="7" fill="#181523" stroke="#475569" stroke-width="1"/>
+  <text x="246" y="288" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">int rc = -EIO; switch(state)</text>
+  <text x="246" y="308" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Easy to ignore return codes or miss new states.</text>
+
+  <rect x="546" y="264" width="306" height="62" rx="7" fill="#0d242c" stroke="#1f5f63" stroke-width="1"/>
+  <text x="560" y="288" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10.5">enum + exhaustive match + Result</text>
+  <text x="560" y="308" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11">Compiler forces every failure branch handled.</text>
+
+  <!-- Row 4: Tooling & Safety Boundary -->
+  <rect x="28" y="336" width="194" height="58" rx="7" fill="#132036" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="361" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">4. Audit &amp; Build</text>
+  <text x="42" y="379" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Day-to-Day Dev</text>
+
+  <rect x="232" y="336" width="304" height="58" rx="7" fill="#181523" stroke="#475569" stroke-width="1"/>
+  <text x="246" y="360" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">CMake + sanitizers + 100% UB risk</text>
+  <text x="246" y="378" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Every file can trigger UB; complex build matrix.</text>
+
+  <rect x="546" y="336" width="306" height="58" rx="7" fill="#0d242c" stroke="#1f5f63" stroke-width="1"/>
+  <text x="560" y="360" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10.5">Cargo + clippy + isolated unsafe</text>
+  <text x="560" y="378" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11">Unified test/bench; audit only tiny unsafe core.</text>
+</svg>

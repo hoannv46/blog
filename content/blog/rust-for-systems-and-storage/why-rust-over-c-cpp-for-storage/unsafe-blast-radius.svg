@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="Memory corruption blast radius comparison between C/C++ storage engine and Rust storage engine with isolated unsafe wrappers">
+  <defs>
+    <linearGradient id="bgR2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="360" rx="14" fill="url(#bgR2)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">AUDITABILITY · MEMORY CORRUPTION BLAST RADIUS</text>
+  <text x="32" y="60" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Rust Does Not Eliminate unsafe in Storage; It Traps It in a Small Cage</text>
+
+  <!-- Left Panel: C / C++ -->
+  <rect x="28" y="82" width="398" height="254" rx="10" fill="#241219" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="46" y="108" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">C / C++ Storage Engine</text>
+  <text x="46" y="126" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5">100% of codebase can trigger UB / memory corruption</text>
+
+  <rect x="46" y="142" width="362" height="34" rx="6" fill="#3b1822" stroke="#b91c1c" stroke-width="1"/>
+  <text x="227" y="163" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">Network RPC · Replication · Quorum · Peering</text>
+
+  <rect x="46" y="184" width="362" height="34" rx="6" fill="#3b1822" stroke="#b91c1c" stroke-width="1"/>
+  <text x="227" y="205" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">Metadata Index · Bitmap Allocator · WAL Logic</text>
+
+  <rect x="46" y="226" width="362" height="34" rx="6" fill="#3b1822" stroke="#b91c1c" stroke-width="1"/>
+  <text x="227" y="247" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">io_uring DMA · O_DIRECT · RDMA ibverbs FFI</text>
+
+  <text x="46" y="286" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">When a segfault or silent heap corruption hits at 3 AM,</text>
+  <text x="46" y="304" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">every single subsystem is a suspect.</text>
+
+  <!-- Right Panel: Rust -->
+  <rect x="452" y="82" width="400" height="254" rx="10" fill="#0d222b" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="470" y="108" fill="#5eead4" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Rust Storage Engine</text>
+  <text x="470" y="126" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10.5">Safe Rust upper layers + tiny audited unsafe island</text>
+
+  <!-- Safe Zone -->
+  <rect x="470" y="142" width="364" height="84" rx="7" fill="#10363f" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="484" y="162" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">SAFE RUST (~95%+ OF CODEBASE)</text>
+  <text x="484" y="182" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">RPC · Quorum · Raft · Peering · Scrub</text>
+  <text x="484" y="200" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5">Metadata · Bitmap Allocator · WAL Framing</text>
+  <text x="484" y="218" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="10.5">Compiler-guaranteed: zero UB, zero data races.</text>
+
+  <!-- Safe Wrapper Boundary -->
+  <line x1="470" y1="238" x2="834" y2="238" stroke="#f97316" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="652" y="252" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10" font-weight="700" text-anchor="middle">SAFE WRAPPER BOUNDARY (AlignedBuffer, BlockDevice, RdmaCtx)</text>
+
+  <!-- Tiny Unsafe Island -->
+  <rect x="470" y="262" width="364" height="58" rx="7" fill="#291605" stroke="#f97316" stroke-width="1.3"/>
+  <text x="484" y="281" fill="#fdba74" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">AUDITED unsafe CORE (&lt;5%)</text>
+  <text x="484" y="299" fill="#fed7aa" font-family="ui-monospace, monospace" font-size="10.5">io_uring SQE DMA · O_DIRECT alloc · ibverbs FFI</text>
+  <text x="484" y="314" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Small enough to audit line-by-line and fuzz heavily.</text>
+</svg>
