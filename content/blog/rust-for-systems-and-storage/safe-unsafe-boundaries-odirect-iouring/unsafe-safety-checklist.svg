@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" width="880" height="380" role="img" aria-label="Four unsafe traps in Rust storage code and their sound engineering patterns">
+  <defs>
+    <linearGradient id="bgU2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="380" rx="14" fill="url(#bgU2)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">SOUNDNESS CHECKLIST · STORAGE UNSAFE BOUNDARIES</text>
+  <text x="32" y="60" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Four Classic Rust unsafe Traps in Storage (and How I Avoid Them)</text>
+
+  <!-- Card 1 (Top-Left) -->
+  <rect x="28" y="80" width="402" height="130" rx="10" fill="#132036" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="44" y="104" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1. O_DIRECT ALLOCATION (std::alloc)</text>
+  <text x="44" y="124" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">Trap: size == 0 alloc, mismatched dealloc Layout,</text>
+  <text x="44" y="141" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">or reading uninitialized bytes as &amp;[u8].</text>
+  <text x="44" y="166" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Fix: Reject 0-len, use alloc_zeroed + NonNull,</text>
+  <text x="44" y="183" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">store exact Layout privately, dealloc in Drop.</text>
+
+  <!-- Card 2 (Top-Right) -->
+  <rect x="450" y="80" width="402" height="130" rx="10" fill="#132036" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="466" y="104" fill="#5eead4" font-family="ui-monospace, monospace" font-size="11" font-weight="700">2. ASYNC IO_URING CANCELLATION</text>
+  <text x="466" y="124" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">Trap: Passing &amp;mut [u8] into SQE; timeout drops</text>
+  <text x="466" y="141" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">Future while NVMe DMA writes to freed RAM.</text>
+  <text x="466" y="166" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Fix: Completion-based ownership: move Buf</text>
+  <text x="466" y="183" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">into ring slot; free only after CQE returns.</text>
+
+  <!-- Card 3 (Bottom-Left) -->
+  <rect x="28" y="226" width="402" height="130" rx="10" fill="#132036" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="44" y="250" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">3. RAW DISK STRUCT CASTING</text>
+  <text x="44" y="270" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">Trap: &amp;*(buf.as_ptr() as *const Superblock)</text>
+  <text x="44" y="287" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">hits unaligned ptr, bit-rot bool UB, or padding.</text>
+  <text x="44" y="312" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Fix: Explicit primitives only, zero hidden pad,</text>
+  <text x="44" y="329" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">validate via bytemuck / zerocopy (0 unsafe).</text>
+
+  <!-- Card 4 (Bottom-Right) -->
+  <rect x="450" y="226" width="402" height="130" rx="10" fill="#132036" stroke="#f97316" stroke-width="1.2"/>
+  <text x="466" y="250" fill="#fdba74" font-family="ui-monospace, monospace" font-size="11" font-weight="700">4. VERIFICATION &amp; MODULE PRIVACY</text>
+  <text x="466" y="270" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">Trap: Scattering unsafe blocks everywhere and</text>
+  <text x="466" y="287" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11.5">assuming "it passes cargo test so it is sound".</text>
+  <text x="466" y="312" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Fix: Private fields + // SAFETY: invariant notes</text>
+  <text x="466" y="329" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">+ cargo +nightly miri test on all CPU unsafe.</text>
+</svg>
