@@ -26,7 +26,7 @@ Full disclosure: the production core of RustStor is proprietary (while the OpenS
 
 #### Act 2: Going Distributed
 5. **[Part 5: QUIC (`quinn`), the pivot to zero-copy `rkyv`, WAL-first parallel replication, and my first real deadlocks.](@/blog/building-ruststor-from-scratch/part-05-quic-rkyv-replication-deadlocks/index.md)**
-6. **Part 6** *(upcoming)*: Control Plane with embedded OpenRaft + `redb`, and the election storms that forced me to split MON from MGR.
+6. **[Part 6: Control Plane with embedded OpenRaft + `redb`, a blind failure detector, and the election storms that forced me to split MON from MGR.](@/blog/building-ruststor-from-scratch/part-06-openraft-control-plane-mon-mgr-split/index.md)**
 7. **Part 7** *(upcoming)*: Smart Client, deterministic CRUSH/HRW placement, Pools, `rsadmin`, and first end-to-end observability.
 
 #### Act 3: Chasing Sub-Millisecond Tail Latency on Bare Metal

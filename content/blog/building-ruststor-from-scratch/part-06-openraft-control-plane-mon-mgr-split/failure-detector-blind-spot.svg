@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-label="Failure detector blind spot after Raft leader failover vs heartbeat seeding fix">
+  <defs>
+    <linearGradient id="bg6b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+    <marker id="arrRed6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrTeal6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="400" rx="14" fill="url(#bg6b)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">SOFT-STATE POSTMORTEM · LEADER FAILOVER BLIND SPOT</text>
+  <text x="32" y="60" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Why 6 Dead OSDs Stayed Marked "Up" for 80+ Minutes After Leader Loss</text>
+
+  <!-- BEFORE Panel -->
+  <rect x="28" y="78" width="824" height="146" rx="10" fill="#211218" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="44" y="102" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">BEFORE: EMPTY heartbeats MAP ON NEW LEADER</text>
+
+  <rect x="44" y="116" width="174" height="66" rx="7" fill="#1e1b2e" stroke="#64748b" stroke-width="1"/>
+  <text x="56" y="136" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1. Node 4 Dies</text>
+  <text x="56" y="154" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Loses Raft Leader +</text>
+  <text x="56" y="170" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10.5">6 co-located OSDs</text>
+
+  <line x1="218" y1="149" x2="246" y2="149" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrRed6)"/>
+
+  <rect x="252" y="116" width="176" height="66" rx="7" fill="#2e210a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="264" y="136" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">2. New Leader Up</text>
+  <text x="264" y="154" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10.5">heartbeats map = {}</text>
+  <text x="264" y="170" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10.5">Only live OSDs report</text>
+
+  <line x1="428" y1="149" x2="456" y2="149" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrRed6)"/>
+
+  <rect x="462" y="116" width="176" height="66" rx="7" fill="#3b141c" stroke="#ef4444" stroke-width="1"/>
+  <text x="474" y="136" fill="#fecaca" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3. Loop Skips Dead</text>
+  <text x="474" y="154" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10.5">Dead OSDs never enter</text>
+  <text x="474" y="170" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10.5">heartbeats.iter()!</text>
+
+  <line x1="638" y1="149" x2="666" y2="149" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrRed6)"/>
+
+  <rect x="672" y="116" width="164" height="66" rx="7" fill="#450a0a" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="684" y="136" fill="#fecaca" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">4. Stuck Forever</text>
+  <text x="684" y="154" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10.5">22/22 OSDs still "Up"</text>
+  <text x="684" y="170" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10.5">275 PGs stuck missing</text>
+
+  <text x="44" y="208" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11">Absence-based detection fails completely if dead nodes must first send a packet to get tracked.</text>
+
+  <!-- AFTER Panel -->
+  <rect x="28" y="240" width="824" height="142" rx="10" fill="#0d232c" stroke="#2dd4bf" stroke-width="1.3"/>
+  <text x="44" y="264" fill="#5eead4" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">AFTER: SEED SOFT STATE FROM RAFT ClusterMap ON Follower -&gt; Leader</text>
+
+  <rect x="44" y="278" width="174" height="66" rx="7" fill="#10363f" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="56" y="298" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1. Become Leader</text>
+  <text x="56" y="316" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10.5">Read Raft ClusterMap</text>
+  <text x="56" y="332" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="10.5">(all OSDs currently Up)</text>
+
+  <line x1="218" y1="311" x2="246" y2="311" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrTeal6)"/>
+
+  <rect x="252" y="278" width="176" height="66" rx="7" fill="#132d38" stroke="#38bdf8" stroke-width="1"/>
+  <text x="264" y="298" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">2. Seed Baseline</text>
+  <text x="264" y="316" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10.5">Insert last_hb = now</text>
+  <text x="264" y="332" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="10.5">for every Up OSD</text>
+
+  <line x1="428" y1="311" x2="456" y2="311" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrTeal6)"/>
+
+  <rect x="462" y="278" width="176" height="66" rx="7" fill="#10363f" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="474" y="298" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">3. Live vs. Dead</text>
+  <text x="474" y="316" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="10.5">Live OSDs refresh in ~2s;</text>
+  <text x="474" y="332" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="10.5">dead OSDs age out</text>
+
+  <line x1="638" y1="311" x2="666" y2="311" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrTeal6)"/>
+
+  <rect x="672" y="278" width="164" height="66" rx="7" fill="#14532d" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="684" y="298" fill="#bbf7d0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">4. Bounded Failover</text>
+  <text x="684" y="316" fill="#dcfce7" font-family="system-ui, sans-serif" font-size="10.5">Marked Down on time;</text>
+  <text x="684" y="332" fill="#86efac" font-family="system-ui, sans-serif" font-size="10.5">PGs re-peer &amp; heal</text>
+
+  <text x="44" y="368" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11">Rule: Soft state lost on failover must always be seeded from Raft hard state immediately.</text>
+</svg>

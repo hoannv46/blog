@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="Monolithic Monitor causing OpenRaft election storms vs decoupled Pure MON Quorum and Out-of-Quorum MGR">
+  <defs>
+    <linearGradient id="bg6c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+    <marker id="arrRed6c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrTeal6c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="410" rx="14" fill="url(#bg6c)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">QUORUM ISOLATION · WHY MON HAD TO SPLIT FROM MGR</text>
+  <text x="32" y="60" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Killing OpenRaft Election Storms by Moving Management Out of Quorum</text>
+
+  <!-- LEFT: Monolithic Monitor -->
+  <rect x="28" y="80" width="398" height="308" rx="10" fill="#211218" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="44" y="106" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Before: Monolithic Monitor</text>
+  <text x="44" y="124" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">All tasks sharing one Tokio runtime</text>
+
+  <rect x="44" y="140" width="366" height="114" rx="8" fill="#2d1720" stroke="#991b1b" stroke-width="1.1"/>
+  <text x="58" y="160" fill="#fecaca" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">SHARED TOKIO EVENT LOOP</text>
+  <text x="58" y="180" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">- OpenRaft (heartbeat 200ms, timeout 500ms)</text>
+  <text x="58" y="198" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11">- Smart PG Balancer (heavy placement sweeps)</text>
+  <text x="58" y="216" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11">- Prometheus /metrics HTTP exporter</text>
+  <text x="58" y="234" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11">- QoS adjuster + Backup + GC coordinator</text>
+
+  <line x1="227" y1="254" x2="227" y2="282" stroke="#ef4444" stroke-width="2" marker-end="url(#arrRed6c)"/>
+  <text x="238" y="273" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10">stall &gt; 500ms</text>
+
+  <rect x="44" y="288" width="366" height="84" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="58" y="310" fill="#fecaca" font-family="ui-monospace, monospace" font-size="11" font-weight="700">RESULT: ELECTION STORMS</text>
+  <text x="58" y="330" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11">Followers miss heartbeats -&gt; VoteRequest storm.</text>
+  <text x="58" y="348" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="11">Control plane flaps -&gt; OSD map updates stall.</text>
+
+  <!-- RIGHT: Decoupled MON + MGR -->
+  <rect x="450" y="80" width="402" height="308" rx="10" fill="#0d222b" stroke="#2dd4bf" stroke-width="1.3"/>
+  <text x="466" y="106" fill="#5eead4" font-family="system-ui, sans-serif" font-size="14" font-weight="700">After: Pure MON + Out-of-Quorum MGR</text>
+  <text x="466" y="124" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Strict process isolation (Ceph MON/MGR pattern)</text>
+
+  <!-- MGR Box -->
+  <rect x="466" y="140" width="370" height="92" rx="8" fill="#132036" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="480" y="160" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">MGR DAEMON (rs-mgr · OUT-OF-QUORUM)</text>
+  <text x="480" y="180" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Prometheus Exporter · REST Admin API</text>
+  <text x="480" y="198" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Smart Balancer · Dynamic QoS · Backup · GC</text>
+  <text x="480" y="218" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="10.5">If MGR crashes or spikes CPU -&gt; zero impact on Raft.</text>
+
+  <line x1="651" y1="232" x2="651" y2="262" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrTeal6c)"/>
+  <text x="662" y="252" fill="#99f6e4" font-family="ui-monospace, monospace" font-size="10">gRPC Propose / Subscribe</text>
+
+  <!-- Pure MON Box -->
+  <rect x="466" y="268" width="370" height="104" rx="8" fill="#10363f" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="480" y="290" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">MON QUORUM (PURE CONSENSUS MODE)</text>
+  <text x="480" y="310" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="11">- OpenRaft consensus + redb Raft log</text>
+  <text x="480" y="328" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="11">- Authoritative ClusterMap + OSD liveness</text>
+  <text x="480" y="346" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11">- Zero HTTP servers, zero heavy background math</text>
+  <text x="480" y="362" fill="#4ade80" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Result: Rock-solid quorum, zero election storms.</text>
+</svg>

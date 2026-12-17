@@ -26,7 +26,7 @@ Minh bạch ngay từ đầu: lõi storage engine của RustStor là mã nguồn
 
 #### Chặng 2: Phân tán hóa
 5. **[Phần 5: Mạng QUIC (`quinn`), cú quay xe sang `rkyv` zero-copy, đường ống WAL-first và những lỗi deadlock đầu tiên.](@/blog/building-ruststor-from-scratch/part-05-quic-rkyv-replication-deadlocks/index.vi.md)**
-6. **Phần 6** *(sắp ra mắt)*: Control Plane với OpenRaft nhúng + `redb`, và sự cố bão bầu chọn buộc tôi phải tách MON khỏi MGR.
+6. **[Phần 6: Control Plane với OpenRaft nhúng + `redb`, điểm mù failure detector và sự cố bão bầu chọn buộc tách MON khỏi MGR.](@/blog/building-ruststor-from-scratch/part-06-openraft-control-plane-mon-mgr-split/index.vi.md)**
 7. **Phần 7** *(sắp ra mắt)*: Smart Client, định tuyến CRUSH/HRW, Pools, `rsadmin` và observability bước đầu.
 
 #### Chặng 3: Săn từng micro giây trên máy chủ vật lý
